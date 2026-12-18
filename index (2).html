@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VijayPath Education — Exam &amp; MCQ Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --topbar-bg: #1b2124;
+      --dark-btn: #1b2124;
+      --dark-btn-hover: #2d363b;
+      --bg: #f8f9fc;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #6b7280;
+      --purple: #5a4bda;
+      --purple-soft: #ede9fe;
+      --orange: #c2410c;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --tg-blue: #0088cc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      font-family: Verdana, 'Noto Sans Gurmukhi', Geneva, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       1. TOP NAVIGATION BAR (DESKTOP & CLEAN MOBILE)
+       ========================================================================= */
+    .topbar {
+      min-height: 60px; background: var(--topbar-bg); color: #ffffff; padding: 8px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 85; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle {
+      display: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff; width: 38px; height: 38px; border-radius: 9px; font-size: 17px; cursor: pointer;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-box {
+      display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-circle {
+      width: 36px; height: 36px; border-radius: 50%; background: #ffffff; color: #1b2124;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+      overflow: hidden; flex-shrink: 0; border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .brand-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .topbar-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link-btn {
+      background: transparent; border: none; color: #d1d5db; font-family: inherit;
+      font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .nav-link-btn:hover, .nav-link-btn.active { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-login-top {
+      font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 16px;
+      border-radius: 999px; border: 1px solid #fde68a; background: #fde68a; color: #1b2124;
+      cursor: pointer; transition: 0.15s; white-space: nowrap;
+    }
+    .btn-login-top:hover { background: #fcd34d; }
+
+    .btn-contact-top {
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 13px;
+      border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.18); color: #e0f2fe; cursor: pointer; transition: 0.15s; white-space: nowrap;
+    }
+    .btn-contact-top:hover { background: rgba(14, 165, 233, 0.32); }
+
+    .user-greet { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--purple); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    .top-btn {
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px;
+      border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; cursor: pointer; white-space: nowrap;
+    }
+    .top-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-batch { background: #e0e7ff; color: #312e81; }
+    .badge-free { background: #fef3c7; color: #92400e; }
+    .badge-premium { background: #d1fae5; color: #065f46; }
+    .badge-expired { background: #fee2e2; color: #991b1b; }
+    .badge-easy { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-moderate { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-hard { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-exam { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .badge-subj { background: #f3f4f6; color: #374151; border: 1px solid var(--border); }
+    .badge-type { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
+
+    /* =========================================================================
+       2. PUBLIC HOME WINDOW (HERO IMAGE + ACTIVE BATCHES + NOTIFICATIONS)
+       ========================================================================= */
+    .home-wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 60px; }
+
+    .home-hero {
+      background: linear-gradient(135deg, #1b2124 0%, #262f47 100%);
+      color: #ffffff; border-radius: 20px; padding: 26px 28px;
+      display: grid; grid-template-columns: 1.25fr 0.95fr; align-items: center;
+      gap: 24px; margin-bottom: 28px; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.14);
+    }
+    .home-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    .home-hero p { font-size: 13px; color: #cbd5e1; max-width: 600px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .hero-stat-pill {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fde68a;
+    }
+    .hero-actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-hero-primary {
+      padding: 11px 18px; border-radius: 11px; border: none; background: #fde68a; color: #1b2124;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-hero-primary:hover { background: #fcd34d; }
+    .btn-hero-secondary {
+      padding: 10px 16px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08); color: #ffffff; text-decoration: none;
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .home-hero-visual {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      min-height: 210px; display: flex; align-items: center; justify-content: center;
+    }
+    .home-hero-visual img { width: 100%; height: 100%; max-height: 270px; object-fit: cover; display: block; }
+    .home-visual-fallback {
+      padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .home-visual-emblem {
+      width: 72px; height: 72px; border-radius: 50%; background: #fde68a; color: #1b2124;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(253, 230, 138, 0.25); overflow: hidden;
+    }
+    .home-visual-emblem img { width: 100%; height: 100%; object-fit: cover; }
+
+    .home-sec-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 28px 0 14px;
+    }
+    .home-sec-title { font-size: 20px; font-weight: 800; color: #111827; }
+    .home-sec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .batch-tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; background: #f2efe9;
+      padding: 8px; border-radius: 16px; border: 1px solid #e6e0d5; margin-bottom: 20px;
+    }
+    .batch-big-tab {
+      border: 1.5px solid transparent; background: transparent; color: #1f2937;
+      padding: 9px 18px; border-radius: 12px; font-family: inherit; font-size: 13.5px;
+      font-weight: 800; cursor: pointer; transition: 0.15s; white-space: nowrap; flex-shrink: 0;
+    }
+    .batch-big-tab:hover { background: rgba(255, 255, 255, 0.7); }
+    .batch-big-tab.active {
+      background: #ffffff; color: var(--orange); border-color: #fed7aa;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .home-batch-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+    }
+    .home-batch-card {
+      background: #ffffff; border: 1px solid #e7e5e0; border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(17, 24, 39, 0.04); transition: 0.15s;
+    }
+    .home-batch-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(17, 24, 39, 0.09); }
+    .home-batch-banner { padding: 18px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; }
+    .home-batch-name { font-size: 18px; font-weight: 800; color: #111827; margin-top: 10px; line-height: 1.28; }
+    .home-batch-body { padding: 14px 18px; font-size: 12.5px; color: #4b5563; flex: 1; }
+    .home-batch-foot {
+      padding: 13px 18px; border-top: 1px solid #f3f4f6;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    .feature-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 32px;
+    }
+    .feature-tile {
+      background: #ffffff; border: 1px solid #eceae4; border-radius: 14px;
+      padding: 14px 15px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; cursor: pointer; font-family: inherit; text-align: left;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03); transition: 0.15s;
+    }
+    .feature-tile:hover { border-color: var(--purple); transform: translateY(-2px); }
+    .feature-tile-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #111827; }
+    .feature-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: #f3f4f6;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       3. MODALS (AUTH MODAL + TELEGRAM/CONTACT POPUP + PURCHASE LOCKED POPUP)
+       ========================================================================= */
+    .auth-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      overflow-y: auto;
+    }
+    .auth-modal {
+      width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
+      background: var(--white); border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38); padding: 24px 22px 20px;
+      position: relative; color: var(--text); margin: auto;
+    }
+    .auth-close-btn {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid var(--border); background: #f9fafb;
+      color: #374151; font-size: 16px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .auth-close-btn:hover { background: #e5e7eb; }
+
+    .contact-stack { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+    .contact-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 11px; text-decoration: none;
+      font-family: inherit; font-size: 13px; font-weight: 700; transition: 0.15s;
+      border: 1.5px solid transparent;
+    }
+    .contact-btn-tg { background: #0088cc; color: #ffffff; }
+    .contact-btn-tg:hover { background: #0077b5; }
+    .contact-btn-tg-personal { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .contact-btn-tg-personal:hover { background: #bae6fd; }
+    .contact-btn-call { background: #1b2124; color: #ffffff; }
+    .contact-btn-call:hover { background: #2d363b; }
+    .contact-btn-wa { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .contact-btn-wa:hover { background: #d1fae5; }
+    .contact-sub { font-size: 11px; font-weight: 600; opacity: 0.9; display: block; margin-top: 2px; }
+
+    .auth-badge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .auth-badge {
+      width: 80px; height: 80px; background: #fef3c7; border: 2px solid #1b2124;
+      border-radius: 30% 70% 65% 35% / 38% 36% 64% 62%;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .auth-badge img.modal-logo-img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-phone-icon {
+      width: 38px; height: 52px; background: var(--white); border: 2px solid #1b2124;
+      border-radius: 8px; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; padding: 5px 4px;
+    }
+    .auth-phone-top { width: 14px; height: 3px; border-radius: 4px; background: #1b2124; }
+    .auth-phone-circle {
+      width: 22px; height: 22px; border-radius: 50%; background: #1b2124; color: #fff;
+      font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .auth-phone-lines { width: 24px; height: 9px; display: flex; flex-direction: column; gap: 3px; }
+    .auth-phone-lines span { display: block; height: 3px; border-radius: 3px; background: #f59e0b; }
+    .auth-brand-title { font-size: 16px; font-weight: 800; color: #111827; text-align: center; }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: #f3f4f6;
+      padding: 4px; border-radius: 10px; margin-bottom: 16px; gap: 4px;
+    }
+    .auth-tab {
+      border: none; background: transparent; color: var(--muted); padding: 9px 10px;
+      border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .auth-tab.active { background: var(--white); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+    .auth-heading { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .auth-heading-pill {
+      display: inline-flex; align-items: center; background: #fef3c7; border: 1px solid #d97706;
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; color: #92400e;
+    }
+
+    .field-group { margin-bottom: 13px; }
+    .field-label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+    .phone-input-wrap {
+      display: flex; align-items: center; border: 1.5px solid var(--border-strong);
+      border-radius: 10px; background: var(--white); overflow: hidden;
+    }
+    .phone-input-wrap:focus-within { border-color: #1b2124; }
+    .country-code {
+      padding: 10px 12px; font-size: 13px; font-weight: 600; color: #374151;
+      border-right: 1px solid var(--border); background: #f9fafb; white-space: nowrap;
+    }
+    .phone-input-wrap input {
+      border: none; outline: none; width: 100%; padding: 10px 12px;
+      font-family: inherit; font-size: 14px; color: var(--text); background: transparent;
+    }
+    .std-input-wrap { position: relative; display: flex; align-items: center; }
+    .std-input {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-strong);
+      border-radius: 10px; font-family: inherit; font-size: 14px; color: var(--text);
+      background: var(--white); outline: none;
+    }
+    .std-input:focus { border-color: #1b2124; }
+    .std-input.with-eye { padding-right: 52px; }
+    .eye-btn {
+      position: absolute; right: 10px; background: transparent; border: none;
+      color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; padding: 6px;
+    }
+    .save-pass-row { display: flex; align-items: center; margin: 4px 0 16px; font-size: 12px; color: #374151; }
+    .save-pass-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .save-pass-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1b2124; cursor: pointer; }
+    .btn-dark {
+      width: 100%; padding: 12px 16px; border: none; border-radius: 10px;
+      background: var(--dark-btn); color: #ffffff; font-family: inherit;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-dark:hover { background: var(--dark-btn-hover); }
+    .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
+    .auth-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #f3f4f6; text-align: center; }
+    .security-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #f0f9ff; color: #374151; padding: 7px 12px; border-radius: 8px;
+      font-size: 11px; margin-bottom: 8px; width: 100%;
+    }
+    .shield-icon {
+      display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+      border-radius: 50%; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .terms-line { font-size: 11px; color: var(--muted); }
+    .alert { padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; border: 1px solid transparent; }
+    .alert-err { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+    .alert-ok { background: var(--green-soft); border-color: #a7f3d0; color: #065f46; }
+
+    /* =========================================================================
+       4. LOGGED-IN APP SHELL, SIDEBAR DRAWER & MOBILE BOTTOM NAV
+       ========================================================================= */
+    .app-layout { display: flex; min-height: calc(100vh - 60px); }
+    .sidebar {
+      width: 250px; background: var(--white); border-right: 1px solid var(--border);
+      padding: 14px 0 28px; flex-shrink: 0; position: sticky; top: 60px;
+      height: calc(100vh - 60px); overflow-y: auto;
+    }
+    .sidebar-backdrop {
+      display: none; position: fixed; inset: 0; top: 60px; z-index: 68;
+      background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(2px);
+    }
+    .sidebar-backdrop.show { display: block; }
+
+    /* Mobile-only profile card inside Sidebar Drawer */
+    .mobile-side-profile {
+      display: none; padding: 12px 16px 14px; border-bottom: 1px solid var(--border);
+      background: #f9fafb; margin-bottom: 6px;
+    }
+    .mobile-side-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px;
+    }
+    .mobile-side-btn {
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 7px 8px;
+      border-radius: 8px; border: 1px solid var(--border-strong); background: var(--white);
+      color: var(--text); cursor: pointer; text-align: center;
+    }
+
+    .side-section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px; color: #9ca3af;
+      padding: 14px 20px 6px; text-transform: uppercase;
+    }
+    .side-item {
+      width: 100%; border: none; background: transparent; text-align: left;
+      padding: 11px 20px; font-family: inherit; font-size: 13px; font-weight: 600;
+      color: #374151; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; border-left: 3px solid transparent;
+    }
+    .side-item:hover { background: #f9fafb; color: var(--purple); }
+    .side-item.active { background: var(--purple-soft); color: var(--purple); border-left-color: var(--purple); font-weight: 700; }
+    .side-count { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #f3f4f6; color: var(--muted); }
+    .side-item.active .side-count { background: rgba(90, 75, 218, 0.15); color: var(--purple); }
+
+    /* Mobile Fixed App-Style Bottom Navigation Bar (Visible only on <=900px) */
+    .mobile-bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: var(--white); border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.08);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(5, 1fr); gap: 2px;
+    }
+    .m-nav-btn {
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 5px 2px; border-radius: 8px; cursor: pointer;
+    }
+    .m-nav-btn .m-ico { font-size: 17px; line-height: 1.1; }
+    .m-nav-btn .m-lbl { font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .m-nav-btn.active { color: var(--purple); background: var(--purple-soft); }
+
+    .main-content { flex: 1; padding: 22px 26px 48px; min-width: 0; }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .page-title { font-size: 20px; font-weight: 700; color: var(--text); }
+    .page-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .search-box { position: relative; width: 100%; max-width: 340px; }
+    .search-box input {
+      width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: var(--white); font-family: inherit; font-size: 13px; outline: none;
+    }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+
+    .filters-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin-bottom: 22px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; align-items: end;
+    }
+    .filter-col label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; }
+    .filter-col select {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: #f9fafb; color: var(--text); font-family: inherit; font-size: 12px; outline: none;
+    }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .study-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .study-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08); }
+    .card-banner { padding: 16px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; }
+    .banner-0 { background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); }
+    .banner-1 { background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%); }
+    .banner-2 { background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); }
+    .banner-3 { background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .banner-pill {
+      font-size: 11px; font-weight: 700; color: #1e3a8a; background: rgba(255, 255, 255, 0.85);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(30, 58, 138, 0.12);
+    }
+    .banner-title { font-size: 16px; font-weight: 800; color: #111827; margin-top: 10px; line-height: 1.3; }
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-category { font-size: 12px; font-weight: 700; color: var(--orange); }
+    .card-mode-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: #f3f4f6; color: #374151; border: 1px solid var(--border); }
+    .card-stats { font-size: 12px; color: #4b5563; display: flex; flex-direction: column; gap: 5px; }
+    .seg-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .seg-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f3f4f6; color: #374151; border: 1px solid var(--border); }
+    .card-footer { padding: 12px 16px 15px; border-top: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .access-info { display: flex; flex-direction: column; }
+    .access-main { font-size: 14px; font-weight: 800; color: var(--text); }
+    .access-sub { font-size: 11px; font-weight: 700; color: var(--green); }
+    .access-sub.warn { color: var(--amber); }
+    .card-cta-wrap { display: flex; align-items: center; gap: 6px; }
+    .btn-card {
+      padding: 9px 14px; border: none; border-radius: 8px; background: var(--dark-btn);
+      color: #ffffff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-card:hover { background: var(--dark-btn-hover); }
+    .btn-card:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-card-amber { background: #d97706; color: #ffffff; }
+    .btn-card-amber:hover { background: #b45309; }
+    .btn-card-arrow {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--white); color: var(--text); font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Notifications Cards */
+    .notif-pill-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; background: #f2efe9;
+      padding: 5px; border-radius: 999px; margin-bottom: 18px; border: 1px solid #e7e2d9;
+      max-width: 100%;
+    }
+    .notif-cat-pill {
+      border: none; background: transparent; color: #374151; padding: 7px 15px;
+      border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .notif-cat-pill.active { background: #ffffff; color: #c2410c; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+    .notif-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .notif-card {
+      background: #ffffff; border: 1px solid #eceae4; border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 14px; box-shadow: 0 2px 10px rgba(17, 24, 39, 0.03); transition: 0.15s;
+    }
+    .notif-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17, 24, 39, 0.07); }
+    .notif-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .notif-emblem {
+      width: 38px; height: 38px; border-radius: 10px; background: #f8f7f4;
+      border: 1px solid #e7e5df; display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .notif-status { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+    .notif-live { background: #dcfce7; color: #15803d; }
+    .notif-soon { background: #fef3c7; color: #b45309; }
+    .notif-title { font-size: 15px; font-weight: 800; color: #111827; margin-top: 4px; }
+    .notif-desc { font-size: 12px; color: #6b7280; margin-top: 4px; line-height: 1.5; }
+    .notif-foot {
+      padding-top: 12px; border-top: 1px solid #f3f2ee; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px; font-size: 12px;
+    }
+    .notif-date { color: #4b5563; font-weight: 600; }
+    .notif-dl-link { color: #c2410c; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .notif-dl-link:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       5. CBT QUIZ, DEEP ANALYSIS, LEADERBOARD & ANTI-COPY CANVAS
+       ========================================================================= */
+    .quiz-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+      border-radius: 10px; background: #1b2124; color: #fde68a; font-size: 13px; font-weight: 800; font-family: monospace;
+    }
+
+    .cbt-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      background: #1b2124; border-radius: 12px; padding: 10px 12px; align-items: center;
+    }
+    .cbt-tab {
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb; padding: 7px 13px; border-radius: 9px; font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 7px; white-space: nowrap; flex-shrink: 0;
+    }
+    .cbt-tab.active { background: #5a4bda; border-color: #818cf8; color: #ffffff; }
+    .cbt-pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .cbt-tab.active .cbt-pill { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+    .lang-switch-bar { display: inline-flex; background: #f3f4f6; padding: 3px; border-radius: 9px; gap: 3px; border: 1px solid var(--border); }
+    .lang-btn { border: none; background: transparent; color: #4b5563; padding: 6px 11px; border-radius: 7px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--dark-btn); color: #ffffff; }
+
+    .protected-surface { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .protected-img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; border-radius: 8px; }
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .bilingual-grid.single-col { grid-template-columns: 1fr; }
+    .lang-pane { background: #fbfcfe; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .lang-pane-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--purple); margin-bottom: 6px; }
+
+    .btn-outline { font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--white); color: var(--text); cursor: pointer; }
+    .btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-success { font-family: inherit; font-size: 12px; font-weight: 700; padding: 10px 16px; border-radius: 8px; border: none; background: var(--green); color: #ffffff; cursor: pointer; }
+    .panel-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04); }
+
+    .quiz-layout { display: grid; grid-template-columns: 1fr 270px; gap: 18px; align-items: start; }
+    .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 12px 14px; background: #f9fafb;
+      border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit;
+      font-size: 13px; color: var(--text); cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      min-height: 46px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--purple); background: #f5f3ff; }
+    .opt-btn.selected { border-color: var(--purple); background: var(--purple-soft); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #065f46; }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+    .opt-parallel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+    .opt-parallel .opt-pb-col { border-left: 1px solid var(--border); padding-left: 12px; }
+
+    .exp-protected-wrap { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #f5f3ff; border: 1px solid #ddd6fe; }
+    .exp-head { font-size: 12px; font-weight: 800; color: #065f46; margin-bottom: 8px; }
+    .locked-box { text-align: center; padding: 28px 16px; border: 1.5px dashed #f59e0b; border-radius: 12px; background: var(--amber-soft); }
+    .locked-box h3 { color: #b45309; margin-bottom: 8px; font-size: 16px; }
+    .locked-box p { font-size: 13px; color: #4b5563; max-width: 480px; margin: 0 auto 14px; }
+    .locked-inline-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .locked-inline-actions a { padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; }
+
+    .q-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+    .pal-btn { padding: 8px 0; font-family: inherit; font-size: 12px; font-weight: 700; text-align: center; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--white); color: var(--text); cursor: pointer; }
+    .pal-btn.current { border: 2px solid #1b2124; }
+    .pal-btn.answered { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .pal-btn.locked-item { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .pal-btn.res-correct { background: var(--green); color: #fff; border-color: var(--green); }
+    .pal-btn.res-wrong { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin-top: 12px; }
+    .score-tile { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 11px 8px; text-align: center; }
+    .score-tile .num { font-size: 18px; font-weight: 800; }
+    .score-tile .lbl { font-size: 11px; color: var(--muted); }
+    .acc-bar-wrap { margin-top: 12px; background: #f3f4f6; border-radius: 999px; height: 10px; overflow: hidden; }
+    .acc-bar-fill { height: 100%; background: linear-gradient(90deg, #5a4bda, #10b981); border-radius: 999px; transition: width 0.3s; }
+    .analysis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+    .analysis-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: #f9fafb; color: #374151; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .analysis-chip.active { background: var(--dark-btn); border-color: var(--dark-btn); color: #fff; }
+    .seg-result-table, .lb-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+    .seg-result-table th, .seg-result-table td, .lb-table th, .lb-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .seg-result-table th, .lb-table th { background: #f9fafb; color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    .lb-row-me { background: #ede9fe; font-weight: 700; }
+    .rank-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #f3f4f6; color: #111827; }
+    .rank-1 { background: #fef3c7; color: #92400e; }
+    .rank-2 { background: #e5e7eb; color: #374151; }
+    .rank-3 { background: #ffedd5; color: #9a3412; }
+
+    /* =========================================================================
+       6. COMPLETE MOBILE & TABLET RESPONSIVE OPTIMIZATIONS
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .topbar { padding: 8px 12px; min-height: 58px; flex-wrap: nowrap; }
+      .brand-box { font-size: 14px; gap: 7px; }
+      .brand-circle { width: 32px; height: 32px; font-size: 11px; }
+      .topbar-nav { display: none !important; }
+      .desktop-only { display: none !important; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-side-profile { display: block; }
+      .mobile-bottom-nav.visible-on-mobile { display: grid; }
+
+      .sidebar {
+        position: fixed; left: -275px; top: 58px; width: 265px; height: calc(100vh - 58px);
+        z-index: 90; transition: left 0.22s ease; box-shadow: 6px 0 28px rgba(0, 0, 0, 0.22);
+        padding-top: 0; padding-bottom: 84px;
+      }
+      .sidebar.open { left: 0; }
+      .sidebar-backdrop { top: 58px; }
+
+      .home-wrap { padding: 16px 14px 48px; }
+      .home-hero { grid-template-columns: 1fr; padding: 20px 16px; gap: 16px; border-radius: 16px; }
+      .home-hero h1 { font-size: 19px; }
+      .home-hero-visual { min-height: 160px; }
+
+      .main-content { padding: 14px 12px 86px; }
+      .page-title { font-size: 18px; }
+      .search-box { max-width: 100%; }
+
+      /* Horizontal swipeable pills on mobile */
+      .batch-tabs-bar, .notif-pill-bar, .cbt-bar {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; border-radius: 12px;
+      }
+      .batch-tabs-bar::-webkit-scrollbar,
+      .notif-pill-bar::-webkit-scrollbar,
+      .cbt-bar::-webkit-scrollbar { display: none; }
+
+      .quiz-layout, .bilingual-grid { grid-template-columns: 1fr; gap: 12px; }
+      .panel-card { padding: 14px; border-radius: 12px; }
+      .opt-parallel { grid-template-columns: 1fr; gap: 4px; }
+      .opt-parallel .opt-pb-col { border-left: none; padding-left: 0; border-top: 1px dashed var(--border); padding-top: 4px; }
+      .palette-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .btn-contact-top { padding: 6px 10px; font-size: 11px; }
+      .btn-login-top { padding: 7px 12px; font-size: 12px; }
+      .top-btn { padding: 6px 9px; font-size: 11px; }
+
+      .home-batch-grid, .cards-grid, .notif-grid { grid-template-columns: 1fr; gap: 14px; }
+      .filters-strip { grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+      .feature-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .feature-tile { padding: 11px 10px; }
+      .feature-tile-left { font-size: 12px; gap: 7px; }
+      .feature-icon { width: 28px; height: 28px; font-size: 14px; }
+
+      .hero-actions-row { flex-direction: column; }
+      .btn-hero-primary, .btn-hero-secondary { width: 100%; text-align: center; justify-content: center; }
+
+      /* Prevent iOS Safari zoom when tapping inputs */
+      input, select, textarea { font-size: 16px !important; }
+      .filter-col select { font-size: 13px !important; }
+      .search-box input { font-size: 14px !important; }
+
+      .q-footer { flex-direction: column; align-items: stretch; }
+      .q-footer > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .q-footer #submitBtn { width: 100%; }
+
+      .score-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .lang-switch-bar { width: 100%; justify-content: space-between; }
+      .lang-btn { flex: 1; text-align: center; }
+      .auth-modal { padding: 20px 16px 18px; border-radius: 16px; }
+    }
+
+    @media print { body { display: none !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       ALWAYS-VISIBLE TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggleBtn" class="menu-toggle hidden" onclick="toggleSidebar()" title="Menu">☰</button>
+      <div class="brand-box" onclick="handleBrandClick()">
+        <div id="topbarLogoSlot" class="brand-circle">VP</div>
+        <span>VijayPath Education</span>
+      </div>
+    </div>
+
+    <!-- Guest Quick Links (Desktop) -->
+    <nav id="guestTopNav" class="topbar-nav">
+      <button class="nav-link-btn active" onclick="scrollToHomeSection('homeBatchesSec')">Active Batches</button>
+      <button class="nav-link-btn" onclick="scrollToHomeSection('homeNotifsSec')">Notifications &amp; PDFs</button>
+      <button class="nav-link-btn" onclick="openAuthModal('login')">Tests &amp; Leaderboard</button>
+    </nav>
+
+    <!-- Guest Right Actions -->
+    <div id="guestTopActions" class="topbar-right">
+      <button class="btn-contact-top" onclick="openContactPopup('welcome')">📞 <span class="desktop-only">Contact Us: 7973299791</span><span style="display:inline;" class="mobile-inline-lbl">Contact</span></button>
+      <button class="btn-login-top" onclick="openAuthModal('login')">Login</button>
+    </div>
+
+    <!-- Logged-In Right Actions -->
+    <div id="userTopActions" class="topbar-right hidden">
+      <span id="navBatchBadge" class="badge badge-batch desktop-only hidden">Batch</span>
+      <span id="navPlanBadge" class="badge badge-free desktop-only">FREE</span>
+      <button class="btn-contact-top" onclick="openContactPopup('contact')">📞 <span class="desktop-only">Contact Us</span></button>
+      <button class="top-btn desktop-only" onclick="showPublicHome(true)">Portal Home</button>
+      <button class="top-btn desktop-only" onclick="loadCatalog()">Refresh Access</button>
+      <div class="user-greet desktop-only">
+        <span id="navUserName">Hi, Student</span>
+        <div id="navAvatar" class="user-avatar">S</div>
+      </div>
+      <button class="top-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PUBLIC HOME WINDOW (HERO IMAGE + ACTIVE BATCHES + NOTIFICATIONS)
+       ========================================================================= -->
+  <section id="publicHomeSection" class="home-wrap">
+    <div class="home-hero">
+      <div>
+        <h1>VijayPath Education — Exam Prep &amp; CBT Mock Portal</h1>
+        <p>
+          Bilingual (English + ਪੰਜਾਬੀ) Chapter-Wise MCQs, Exam-Wise PYQs, CBT Section-Wise Mock Tests,
+          Deep Performance Analysis, Live Leaderboard &amp; Official Recruitment PDFs — all under one roof.
+        </p>
+        <div class="hero-stats">
+          <span class="hero-stat-pill" id="statBatches">🎓 Active Batches</span>
+          <span class="hero-stat-pill" id="statMocks">⏱️ CBT Mock Tests</span>
+          <span class="hero-stat-pill" id="statNotifs">📢 Live Notifications</span>
+        </div>
+        <div class="hero-actions-row">
+          <button id="heroMainBtn" class="btn-hero-primary" onclick="handleHeroMainAction()">Login / Start Practice →</button>
+          <a id="heroTgLink" class="btn-hero-secondary" href="https://t.me/vijaypatheducation" target="_blank" rel="noopener">✈️ Join Telegram Channel</a>
+          <button class="btn-hero-secondary" onclick="openContactPopup('contact')">📞 Contact: 7973299791</button>
+        </div>
+      </div>
+
+      <!-- VIJAYPATH EDUCATION HOMEPAGE IMAGE PROVISION -->
+      <div id="homeBannerVisual" class="home-hero-visual">
+        <div class="home-visual-fallback">
+          <div id="homeFallbackEmblem" class="home-visual-emblem">VP</div>
+          <div style="font-size:17px;font-weight:800;color:#ffffff;">VijayPath Education</div>
+          <div style="font-size:12px;color:#cbd5e1;">Where Preparation Meets Victory</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMINENT ACTIVE BATCHES TABS & CARDS (MAIN PAGE) -->
+    <div id="homeBatchesSec">
+      <div class="home-sec-head">
+        <div>
+          <h2 class="home-sec-title">🎓 Ongoing Batches — VijayPath Education</h2>
+          <div class="home-sec-sub">Select your target exam batch below to explore or enroll</div>
+        </div>
+      </div>
+      <div id="homeBatchTabs" class="batch-tabs-bar">
+        <button class="batch-big-tab active">Please wait.</button>
+      </div>
+      <div id="homeBatchGrid" class="home-batch-grid"></div>
+    </div>
+
+    <!-- CURRENT NOTIFICATIONS & DIRECT GOOGLE DRIVE PDF DOWNLOAD -->
+    <div id="homeNotifsSec">
+      <div class="home-sec-head">
+        <div>
+          <h2 class="home-sec-title">📢 Current Notifications &amp; Official PDFs</h2>
+          <div class="home-sec-sub">Latest recruitment notices, syllabus &amp; exam alerts — direct PDF download</div>
+        </div>
+        <button class="btn-outline" onclick="loadPublicHome()">↻ Refresh</button>
+      </div>
+      <div id="homeNotifCatBar" class="notif-pill-bar"></div>
+      <div id="homeNotifGrid" class="notif-grid"></div>
+    </div>
+
+    <!-- QUICK ACCESS FEATURE TILES -->
+    <div class="feature-strip">
+      <button class="feature-tile" onclick="openPortalFeature('MOCKS')">
+        <div class="feature-tile-left"><div class="feature-icon">⏱️</div><span>CBT Mock Tests</span></div>
+        <span>›</span>
+      </button>
+      <button class="feature-tile" onclick="openPortalFeature('CHAPTERS')">
+        <div class="feature-tile-left"><div class="feature-icon">📚</div><span>Chapter-Wise</span></div>
+        <span>›</span>
+      </button>
+      <button class="feature-tile" onclick="openPortalFeature('EXAMS')">
+        <div class="feature-tile-left"><div class="feature-icon">🎯</div><span>Exam-Wise PYQs</span></div>
+        <span>›</span>
+      </button>
+      <button class="feature-tile" onclick="openPortalFeature('LEADERBOARD')">
+        <div class="feature-tile-left"><div class="feature-icon">🏆</div><span>Leaderboard</span></div>
+        <span>›</span>
+      </button>
+      <button class="feature-tile" onclick="openContactPopup('contact')">
+        <div class="feature-tile-left"><div class="feature-icon">📞</div><span>Contact Us</span></div>
+        <span>›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       TELEGRAM + CONTACT US + PURCHASE LOCKED POPUP MODAL
+       ========================================================================= -->
+  <section id="contactModalBackdrop" class="auth-backdrop hidden" onclick="if(event.target===this) closeContactPopup()">
+    <div class="auth-modal">
+      <button type="button" class="auth-close-btn" onclick="closeContactPopup()" title="Close">✕</button>
+
+      <div class="auth-badge-wrap">
+        <div id="contactModalLogo" class="auth-badge">
+          <div class="auth-phone-icon">
+            <div class="auth-phone-top"></div>
+            <div class="auth-phone-circle">VP</div>
+            <div class="auth-phone-lines"><span></span><span></span></div>
+          </div>
+        </div>
+        <div id="contactModalTitle" class="auth-brand-title">Join VijayPath Education</div>
+        <div id="contactModalSub" style="font-size:12px;color:var(--muted);text-align:center;max-width:360px;">
+          Join our official Telegram channel for daily PDFs, updates &amp; free classes, or contact us directly for batch enrollment.
+        </div>
+      </div>
+
+      <div id="contactModalButtons" class="contact-stack"></div>
+
+      <button type="button" class="btn-outline" style="width:100%;" onclick="closeContactPopup()">Continue to Portal</button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       POPUP LOGIN / REGISTRATION MODAL
+       ========================================================================= -->
+  <section id="authModalBackdrop" class="auth-backdrop hidden" onclick="if(event.target===this) closeAuthModal()">
+    <div class="auth-modal">
+      <button type="button" class="auth-close-btn" onclick="closeAuthModal()" title="Close">✕</button>
+
+      <div class="auth-badge-wrap">
+        <div id="authModalLogo" class="auth-badge">
+          <div class="auth-phone-icon">
+            <div class="auth-phone-top"></div>
+            <div class="auth-phone-circle">VP</div>
+            <div class="auth-phone-lines"><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="auth-brand-title">VijayPath Education</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Student Login</button>
+        <button type="button" id="tabReg" class="auth-tab" onclick="switchAuthTab('register')">New Registration</button>
+      </div>
+
+      <div id="authMsg" class="alert hidden"></div>
+
+      <form id="loginForm" method="post" action="javascript:void(0)" autocomplete="on" onsubmit="handleLogin(event)">
+        <div class="auth-heading">
+          Login with Mobile &amp; Password
+          <span class="auth-heading-pill">•••</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="loginMobile">Mobile Number</label>
+          <div class="phone-input-wrap">
+            <span class="country-code">IN +91</span>
+            <input type="tel" id="loginMobile" name="username" autocomplete="username" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="loginPass">Password</label>
+          <div class="std-input-wrap">
+            <input type="password" id="loginPass" name="password" autocomplete="current-password" class="std-input with-eye" placeholder="Enter your password" required />
+            <button type="button" class="eye-btn" onclick="togglePass('loginPass', this)">Show</button>
+          </div>
+        </div>
+
+        <div class="save-pass-row">
+          <label class="save-pass-label">
+            <input type="checkbox" id="rememberLogin" checked />
+            <span>Save password in this browser</span>
+          </label>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-dark">Login to VijayPath Education</button>
+      </form>
+
+      <form id="registerForm" class="hidden" method="post" action="javascript:void(0)" autocomplete="on" onsubmit="handleRegister(event)">
+        <div class="auth-heading">
+          Create Student Account
+          <span class="auth-heading-pill">FREE</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regName">Full Name</label>
+          <input type="text" id="regName" name="name" autocomplete="name" class="std-input" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regBatch">Select Your Batch</label>
+          <select id="regBatch" class="std-input" required>
+            <option value="">Please wait.</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regMobile">Mobile Number</label>
+          <div class="phone-input-wrap">
+            <span class="country-code">IN +91</span>
+            <input type="tel" id="regMobile" name="username" autocomplete="username" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regPass">Create Password (min 4 characters)</label>
+          <div class="std-input-wrap">
+            <input type="password" id="regPass" name="password" autocomplete="new-password" minlength="4" class="std-input with-eye" placeholder="Choose a password" required />
+            <button type="button" class="eye-btn" onclick="togglePass('regPass', this)">Show</button>
+          </div>
+        </div>
+
+        <div class="save-pass-row">
+          <label class="save-pass-label">
+            <input type="checkbox" id="rememberReg" checked />
+            <span>Save password in this browser</span>
+          </label>
+        </div>
+
+        <button type="submit" id="regBtn" class="btn-dark">Register &amp; Start Free</button>
+      </form>
+
+      <div class="auth-footer">
+        <div class="security-pill">
+          <span class="shield-icon">!</span>
+          <span>Never share your login details on unauthorised apps or websites</span>
+        </div>
+        <div class="terms-line">By continuing you agree to our <strong>Terms of use &amp; Privacy Policy</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       LOGGED-IN STUDENT WORKSPACE
+       ========================================================================= -->
+  <div id="portalShell" class="hidden">
+    <!-- Tap-outside backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+    <div class="app-layout">
+      <aside id="leftSidebar" class="sidebar no-print">
+        <!-- Mobile-only Profile & Quick Actions inside Sidebar Drawer -->
+        <div class="mobile-side-profile">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+            <div id="mSideAvatar" class="user-avatar">S</div>
+            <div style="min-width:0;">
+              <div id="mSideUserName" style="font-size:13px;font-weight:800;color:#111827;">Hi, Student</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">
+                <span id="mSideBatchBadge" class="badge badge-batch hidden" style="font-size:10px;">Batch</span>
+                <span id="mSidePlanBadge" class="badge badge-free" style="font-size:10px;">FREE</span>
+              </div>
+            </div>
+          </div>
+          <div class="mobile-side-actions">
+            <button class="mobile-side-btn" onclick="closeSidebar(); showPublicHome(true);">🏠 Portal Home</button>
+            <button class="mobile-side-btn" onclick="closeSidebar(); loadCatalog();">↻ Refresh Access</button>
+          </div>
+        </div>
+
+        <div class="side-section-label">Practice &amp; Tests</div>
+        <button id="navBatches" class="side-item" onclick="switchView('BATCHES', 'ALL')">
+          <span>🎓 All Batches</span>
+          <span id="cntAllBatches" class="side-count">0</span>
+        </button>
+        <button id="navChapters" class="side-item active" onclick="switchView('CHAPTERS', 'ALL')">
+          <span>📚 Chapter-Wise</span>
+          <span id="cntChapters" class="side-count">0</span>
+        </button>
+        <button id="navExams" class="side-item" onclick="switchView('EXAMS', 'ALL')">
+          <span>🎯 Exam-Wise PYQs</span>
+          <span id="cntExams" class="side-count">0</span>
+        </button>
+        <button id="navMocks" class="side-item" onclick="switchView('MOCKS', 'ALL')">
+          <span>⏱️ Mock Tests</span>
+          <span id="cntMocks" class="side-count">0</span>
+        </button>
+        <button id="navLeaderboard" class="side-item" onclick="switchView('LEADERBOARD', 'ALL')">
+          <span>🏆 Leaderboard</span>
+        </button>
+        <button id="navNotifications" class="side-item" onclick="switchView('NOTIFICATIONS', 'ALL')">
+          <span>📢 Notifications</span>
+          <span id="cntNotifs" class="side-count">0</span>
+        </button>
+
+        <div class="side-section-label">Subjects</div>
+        <div id="sidebarSubjects"></div>
+      </aside>
+
+      <main class="main-content">
+
+        <!-- LOGGED-IN ALL BATCHES TAB (ONLY PLACE INSIDE PORTAL SHOWING ONGOING BATCHES) -->
+        <section id="loggedBatchesSection" class="hidden">
+          <div class="toolbar-row">
+            <div>
+              <h1 class="page-title">🎓 Ongoing Batches — VijayPath Education</h1>
+              <div class="page-subtitle">Your enrolled batches are open; click any locked batch to contact us for purchase</div>
+            </div>
+            <button class="btn-outline" onclick="loadPublicHome().then(renderLoggedInBatches)">↻ Refresh Batches</button>
+          </div>
+          <div id="loggedBatchGrid" class="home-batch-grid"></div>
+        </section>
+
+        <!-- DASHBOARD VIEW (CLEAN CHAPTER-WISE / EXAM-WISE PYQs / MOCK TESTS — NO ONGOING BATCHES BOX) -->
+        <section id="dashboardSection">
+          <div id="dashBanner" class="alert hidden"></div>
+
+          <div class="toolbar-row">
+            <div>
+              <h1 id="dashHeading" class="page-title">Chapter-Wise Practice</h1>
+              <div id="dashSubheading" class="page-subtitle">Select any chapter below to start practicing MCQs</div>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="searchInput" placeholder='Search chapters, exams or mocks...' oninput="renderActiveDashboard()" />
+            </div>
+          </div>
+
+          <div id="filtersStrip" class="filters-strip">
+            <div class="filter-col hidden" id="colFilterBatch">
+              <label for="filterBatch">My Batches</label>
+              <select id="filterBatch" onchange="renderActiveDashboard()">
+                <option value="ALL">All My Batches</option>
+              </select>
+            </div>
+            <div class="filter-col" id="colFilterType">
+              <label for="filterType">Question Type</label>
+              <select id="filterType" onchange="renderActiveDashboard()">
+                <option value="ALL">All (PYQ + Fresh)</option>
+                <option value="PYQ">PYQ Only</option>
+                <option value="Fresh">Fresh Questions</option>
+              </select>
+            </div>
+            <div class="filter-col" id="colFilterDiff">
+              <label for="filterDifficulty">Difficulty Level</label>
+              <select id="filterDifficulty" onchange="renderActiveDashboard()">
+                <option value="ALL">All Levels (Easy / Moderate / Hard)</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="filter-col" id="colFilterExam">
+              <label for="filterExam">Exam Tag</label>
+              <select id="filterExam" onchange="renderActiveDashboard()">
+                <option value="ALL">All Exams</option>
+              </select>
+            </div>
+            <div class="filter-col" id="colQuizMode">
+              <label for="quizMode">Attempt Mode</label>
+              <select id="quizMode">
+                <option value="PRACTICE">Practice Mode (Instant Answer)</option>
+                <option value="EXAM">Test Mode (+1 / -0.25, Result at End)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cardsGrid" class="cards-grid"></div>
+        </section>
+
+        <!-- IN-PORTAL NOTIFICATIONS VIEW -->
+        <section id="notificationsSection" class="hidden">
+          <div class="toolbar-row">
+            <div>
+              <h1 class="page-title">📢 Current Notifications &amp; Exam Alerts</h1>
+              <div class="page-subtitle">Official recruitment notices &amp; syllabus PDFs — direct download</div>
+            </div>
+            <button class="btn-outline" onclick="loadCatalog()">↻ Refresh Notifications</button>
+          </div>
+          <div id="notifCategoryBar" class="notif-pill-bar"></div>
+          <div id="notifGrid" class="notif-grid"></div>
+        </section>
+
+        <!-- STANDALONE LEADERBOARD VIEW -->
+        <section id="leaderboardSection" class="hidden">
+          <div class="toolbar-row">
+            <div>
+              <h1 class="page-title">🏆 Live Leaderboard &amp; Rankings</h1>
+              <div class="page-subtitle">Compare your score, accuracy &amp; time across Mock Tests and Chapter Tests</div>
+            </div>
+            <div style="width:100%;max-width:300px;">
+              <select id="lbTestSelect" class="std-input" style="padding:8px 12px;font-size:13px;" onchange="loadStandaloneLeaderboard(this.value)">
+                <option value="">Please wait.</option>
+              </select>
+            </div>
+          </div>
+          <div id="standaloneLbBox" class="panel-card">
+            <div style="color:var(--muted);font-size:13px;">Please wait.</div>
+          </div>
+        </section>
+
+        <!-- CBT QUIZ + DEEP ANALYSIS + INSTANT LEADERBOARD -->
+        <section id="quizSection" class="hidden protected-surface" oncontextmenu="return false" oncopy="return false" oncut="return false">
+          <div class="quiz-top">
+            <div>
+              <h2 id="quizTitle" class="page-title" style="font-size:17px;"></h2>
+              <div id="quizSubTitle" class="page-subtitle"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div id="timerDisplay" class="timer-pill hidden">⏱ 00:00</div>
+              <button class="btn-outline" onclick="backToDashboard()">← Back</button>
+            </div>
+          </div>
+
+          <!-- CBT Section Tabs (Swipeable on Mobile) -->
+          <div id="segmentBar" class="cbt-bar hidden no-print"></div>
+
+          <!-- Deep Analysis + Live Leaderboard -->
+          <div id="resultSummary" class="panel-card hidden" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong style="font-size:15px;">📊 Deep Performance Analysis</strong>
+              <span id="resPerfBadge" class="badge badge-premium">Accuracy: 0%</span>
+            </div>
+
+            <div class="score-grid">
+              <div class="score-tile"><div class="num" style="color:var(--purple);" id="resScore">0</div><div class="lbl">Final Score</div></div>
+              <div class="score-tile"><div class="num" id="resRank">—</div><div class="lbl">Your Rank</div></div>
+              <div class="score-tile"><div class="num" style="color:var(--green);" id="resAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+              <div class="score-tile"><div class="num" id="resTimeTaken">—</div><div class="lbl">Time Taken</div></div>
+              <div class="score-tile"><div class="num" id="resTotal">0</div><div class="lbl">Unlocked Qs</div></div>
+              <div class="score-tile"><div class="num" style="color:var(--green);" id="resCorrect">0</div><div class="lbl" id="lblPos">Correct (+1)</div></div>
+              <div class="score-tile"><div class="num" style="color:var(--red);" id="resWrong">0</div><div class="lbl" id="lblNeg">Wrong (-0.25)</div></div>
+              <div class="score-tile"><div class="num" id="resSkipped">0</div><div class="lbl">Skipped</div></div>
+            </div>
+
+            <div class="acc-bar-wrap"><div id="resAccBar" class="acc-bar-fill" style="width:0%;"></div></div>
+            <div id="resPeerSummary" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+
+            <div class="analysis-tabs no-print">
+              <button type="button" id="revALL" class="analysis-chip active" onclick="setReviewFilter('ALL')">All Questions</button>
+              <button type="button" id="revCORRECT" class="analysis-chip" onclick="setReviewFilter('CORRECT')">✓ Correct Only</button>
+              <button type="button" id="revWRONG" class="analysis-chip" onclick="setReviewFilter('WRONG')">✕ Wrong Only</button>
+              <button type="button" id="revSKIPPED" class="analysis-chip" onclick="setReviewFilter('SKIPPED')">○ Skipped Only</button>
+            </div>
+
+            <div id="segmentResultWrap"></div>
+            <div id="quizLeaderboardWrap" style="margin-top:18px;"></div>
+          </div>
+
+          <div class="quiz-layout">
+            <div class="panel-card">
+              <div class="q-header">
+                <div class="q-badges">
+                  <span id="qCounter" style="font-weight:800;font-size:14px;">Q1</span>
+                  <span id="qSubjBadge" class="badge badge-subj">Section</span>
+                  <span id="qTypeBadge" class="badge badge-type hidden">PYQ</span>
+                  <span id="qDiffBadge" class="badge badge-moderate">Moderate</span>
+                  <span id="qExamBadgesWrap" style="display:inline-flex;gap:5px;flex-wrap:wrap;"></span>
+                </div>
+
+                <div class="lang-switch-bar" title="Switch Question Language View">
+                  <button type="button" id="langBtnEN" class="lang-btn" onclick="setLanguageView('EN')">English</button>
+                  <button type="button" id="langBtnPB" class="lang-btn" onclick="setLanguageView('PB')">ਪੰਜਾਬੀ</button>
+                  <button type="button" id="langBtnPARALLEL" class="lang-btn active" onclick="setLanguageView('PARALLEL')">Parallel</button>
+                </div>
+              </div>
+
+              <div id="questionArea"></div>
+
+              <div class="q-footer">
+                <div style="display:flex;gap:8px;">
+                  <button id="prevBtn" class="btn-outline" onclick="moveQuestion(-1)">← Previous</button>
+                  <button id="nextBtn" class="btn-outline" onclick="moveQuestion(1)">Next →</button>
+                </div>
+                <button id="submitBtn" class="btn-success" onclick="submitQuiz()">Submit &amp; Save Attempt</button>
+              </div>
+            </div>
+
+            <aside class="panel-card no-print">
+              <div id="paletteTitle" style="font-size:13px;font-weight:700;">Question Palette</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">🔒 = Locked (Click to Purchase)</div>
+              <div id="paletteGrid" class="palette-grid"></div>
+            </aside>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- APP-STYLE MOBILE BOTTOM NAVIGATION BAR (SHOWN ON PHONES WHEN NOT IN QUIZ) -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav visible-on-mobile no-print">
+      <button id="mNavBatches" class="m-nav-btn" onclick="switchView('BATCHES', 'ALL')">
+        <span class="m-ico">🎓</span><span class="m-lbl">Batches</span>
+      </button>
+      <button id="mNavChapters" class="m-nav-btn active" onclick="switchView('CHAPTERS', 'ALL')">
+        <span class="m-ico">📚</span><span class="m-lbl">Chapters</span>
+      </button>
+      <button id="mNavMocks" class="m-nav-btn" onclick="switchView('MOCKS', 'ALL')">
+        <span class="m-ico">⏱️</span><span class="m-lbl">Mocks</span>
+      </button>
+      <button id="mNavLeaderboard" class="m-nav-btn" onclick="switchView('LEADERBOARD', 'ALL')">
+        <span class="m-ico">🏆</span><span class="m-lbl">Rank</span>
+      </button>
+      <button id="mNavNotifications" class="m-nav-btn" onclick="switchView('NOTIFICATIONS', 'ALL')">
+        <span class="m-ico">📢</span><span class="m-lbl">Alerts</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EASY CONFIGURATION — UPDATE YOUR IMAGES & PERSONAL TELEGRAM ID HERE
+    // =========================================================================
+    const PORTAL_CONFIG = {
+      LOGO_IMAGE_SRC: '',                                   // e.g. 'logo.png' or full URL
+      HOME_BANNER_IMAGE_SRC: '',                            // e.g. 'banner.jpg' or full URL
+      TELEGRAM_CHANNEL_URL: 'https://t.me/vijaypatheducation',
+      TELEGRAM_CHANNEL_LABEL: '@vijaypatheducation',
+      PERSONAL_TELEGRAM_URL: 'https://t.me/+917973299791',  // Update with your personal Telegram URL
+      PERSONAL_TELEGRAM_LABEL: 'Personal Telegram (7973299791)',
+      CONTACT_MOBILE: '7973299791'
+    };
+
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxnPILl2_aRsw8wPCysK0-Fo8YN1UzXitF0iOstdo-ukU0RCCiRyHIp45lB4TVfyagy/exec';
+    const STORAGE_KEY = 'mcq_portal_session_v1';
+    const SAVED_CRED_KEY = 'mcq_portal_saved_creds_v1';
+
+    let session = null;
+    let catalog = null;
+    let publicHomeData = { batches: [], notifications: [], stats: {} };
+    let activeHomeBatchTab = 'ALL';
+    let activeHomeNotifCat = 'ALL';
+    let activeNotifCategory = 'ALL';
+    let activeView = 'CHAPTERS';
+    let activeSubject = 'ALL';
+    let quizReviewFilter = 'ALL';
+    let timerInterval = null;
+    let quizElapsedSec = 0;
+    let pendingFeatureAfterLogin = '';
+
+    let langView = window.innerWidth >= 900 ? 'PARALLEL' : 'EN';
+    let resizeDebounce = null;
+
+    let quiz = {
+      testKey: '', subject: '', chapter: '', mode: 'PRACTICE',
+      posMark: 1, negMark: 0.25, questions: [], segments: [],
+      activeSegment: 'ALL', filteredIndices: [], posInSegment: 0,
+      answers: {}, submitted: false, totalDurationSec: 0, secondsLeft: 0
+    };
+
+    document.addEventListener('keydown', (e) => {
+      const qSec = document.getElementById('quizSection');
+      if (!qSec || qSec.classList.contains('hidden')) return;
+      if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+
+    window.addEventListener('resize', () => {
+      const qSec = document.getElementById('quizSection');
+      if (!qSec || qSec.classList.contains('hidden')) return;
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(() => renderQuestion(), 180);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Hide duplicate mobile-only label on desktop
+      if (window.innerWidth > 900) {
+        document.querySelectorAll('.mobile-inline-lbl').forEach(el => el.style.display = 'none');
+      }
+      applyBrandImages();
+      prefillSavedCredentials();
+      syncLangButtons();
+      loadPublicHome();
+
+      const savedSession = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+      if (savedSession) {
+        try {
+          session = JSON.parse(savedSession);
+          if (session && session.mobile && session.password) {
+            enterDashboard();
+            return;
+          }
+        } catch (e) {}
+      }
+      showPublicHome(false);
+    });
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    async function apiCall(payload) {
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Request failed.');
+      return data;
+    }
+
+    // =========================================================================
+    // 1. BRAND IMAGES (LOGO + HOMEPAGE BANNER PROVISION)
+    // =========================================================================
+    function applyBrandImages() {
+      const logoSrc = (PORTAL_CONFIG.LOGO_IMAGE_SRC || '').trim();
+      const bannerSrc = (PORTAL_CONFIG.HOME_BANNER_IMAGE_SRC || '').trim();
+
+      if (logoSrc) {
+        const topLogo = document.getElementById('topbarLogoSlot');
+        if (topLogo) {
+          topLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="VijayPath Education Logo" onerror="this.parentElement.textContent='VP'" />`;
+        }
+        ['authModalLogo', 'contactModalLogo'].forEach(slotId => {
+          const el = document.getElementById(slotId);
+          if (el) {
+            el.innerHTML = `<img class="modal-logo-img" src="${escapeHtml(logoSrc)}" alt="VijayPath Education" onerror="this.style.display='none'" />`;
+          }
+        });
+        const fallbackEmb = document.getElementById('homeFallbackEmblem');
+        if (fallbackEmb) {
+          fallbackEmb.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="VijayPath Education" onerror="this.parentElement.textContent='VP'" />`;
+        }
+      }
+
+      if (bannerSrc) {
+        const bannerWrap = document.getElementById('homeBannerVisual');
+        if (bannerWrap) {
+          bannerWrap.innerHTML = `<img src="${escapeHtml(bannerSrc)}" alt="VijayPath Education" onerror="this.parentElement.innerHTML='<div class=home-visual-fallback><div class=home-visual-emblem>VP</div><div style=font-size:17px;font-weight:800;color:#fff;>VijayPath Education</div></div>'" />`;
+        }
+      }
+
+      const heroTg = document.getElementById('heroTgLink');
+      if (heroTg) heroTg.href = PORTAL_CONFIG.TELEGRAM_CHANNEL_URL;
+    }
+
+    // =========================================================================
+    // 2. TELEGRAM + CONTACT US + PURCHASE LOCKED POPUP MODAL
+    // =========================================================================
+    function buildContactButtonsHtml(itemNameForPurchase) {
+      const mob = PORTAL_CONFIG.CONTACT_MOBILE;
+      const waMsg = itemNameForPurchase
+        ? encodeURIComponent(`Hello VijayPath Education, I want to purchase/unlock: ${itemNameForPurchase}`)
+        : encodeURIComponent('Hello VijayPath Education, I have a query regarding batches & test series.');
+
+      return `
+        <a class="contact-btn contact-btn-tg" href="${escapeHtml(PORTAL_CONFIG.TELEGRAM_CHANNEL_URL)}" target="_blank" rel="noopener">
+          <div>
+            <span>✈️ Join Telegram Channel</span>
+            <span class="contact-sub">${escapeHtml(PORTAL_CONFIG.TELEGRAM_CHANNEL_LABEL)} — Free PDFs &amp; Class Updates</span>
+          </div>
+          <span>Join →</span>
+        </a>
+        <a class="contact-btn contact-btn-tg-personal" href="${escapeHtml(PORTAL_CONFIG.PERSONAL_TELEGRAM_URL)}" target="_blank" rel="noopener">
+          <div>
+            <span>💬 Personal Telegram Account</span>
+            <span class="contact-sub">${escapeHtml(PORTAL_CONFIG.PERSONAL_TELEGRAM_LABEL)} — Direct Message</span>
+          </div>
+          <span>Chat →</span>
+        </a>
+        <a class="contact-btn contact-btn-call" href="tel:+91${escapeHtml(mob)}">
+          <div>
+            <span>📞 Call Contact Number</span>
+            <span class="contact-sub">+91 ${escapeHtml(mob)}</span>
+          </div>
+          <span>Call →</span>
+        </a>
+        <a class="contact-btn contact-btn-wa" href="https://wa.me/91${escapeHtml(mob)}?text=${waMsg}" target="_blank" rel="noopener">
+          <div>
+            <span>💚 WhatsApp Support</span>
+            <span class="contact-sub">+91 ${escapeHtml(mob)} — Instant Enrollment Help</span>
+          </div>
+          <span>Message →</span>
+        </a>
+      `;
+    }
+
+    function openContactPopup(mode, lockedItemTitle) {
+      const titleEl = document.getElementById('contactModalTitle');
+      const subEl = document.getElementById('contactModalSub');
+      const btnsEl = document.getElementById('contactModalButtons');
+
+      if (mode === 'purchase') {
+        titleEl.textContent = '🔒 Purchase / Unlock Access';
+        subEl.innerHTML = lockedItemTitle
+          ? `<strong>${escapeHtml(lockedItemTitle)}</strong> is locked for your account. To purchase full access, please contact <strong>VijayPath Education</strong>:`
+          : 'This content is locked. To purchase full access, please contact <strong>VijayPath Education</strong>:';
+        btnsEl.innerHTML = buildContactButtonsHtml(lockedItemTitle || 'Premium Access');
+      } else if (mode === 'contact') {
+        titleEl.textContent = '📞 Contact VijayPath Education';
+        subEl.textContent = 'Reach us directly on our Personal Telegram ID, Mobile Number, or join our Telegram Channel:';
+        btnsEl.innerHTML = buildContactButtonsHtml('');
+      } else {
+        titleEl.textContent = 'Welcome to VijayPath Education';
+        subEl.textContent = 'Join our Official Telegram Channel for daily updates & PDFs, or contact us directly on Telegram / Call:';
+        btnsEl.innerHTML = buildContactButtonsHtml('');
+      }
+
+      document.getElementById('contactModalBackdrop').classList.remove('hidden');
+    }
+
+    function openPurchaseModal(itemTitle) { openContactPopup('purchase', itemTitle); }
+    function closeContactPopup() { document.getElementById('contactModalBackdrop').classList.add('hidden'); }
+
+    // =========================================================================
+    // 3. PUBLIC HOME WINDOW & ALL BATCHES (ONLY MAIN PAGE + ALL BATCHES TAB)
+    // =========================================================================
+    async function loadPublicHome() {
+      try {
+        const data = await apiCall({ action: 'getPublicHome' });
+        publicHomeData = data;
+      } catch (err) {
+        try {
+          const bData = await apiCall({ action: 'getBatches' });
+          publicHomeData.batches = (bData.batches || []).map(n => ({ name: n, description: 'Complete MCQ Practice, PYQs & CBT Mock Tests', status: 'ACTIVE' }));
+        } catch (e2) {}
+      }
+
+      populateSignupBatchDropdown(publicHomeData.batches || []);
+      renderPublicHomeStats();
+      renderPublicBatches();
+      renderPublicNotifications();
+      renderLoggedInBatches();
+    }
+
+    function populateSignupBatchDropdown(batches) {
+      const sel = document.getElementById('regBatch');
+      if (!sel) return;
+      if (!batches.length) {
+        sel.innerHTML = '<option value="General">General Batch</option>';
+        return;
+      }
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Select Your Batch --</option>';
+      batches.forEach(b => {
+        const name = typeof b === 'string' ? b : b.name;
+        const opt = document.createElement('option');
+        opt.value = name; opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    }
+
+    function renderPublicHomeStats() {
+      const st = publicHomeData.stats || {};
+      const bCount = (publicHomeData.batches || []).length;
+      const nCount = (publicHomeData.notifications || []).length;
+      setText('statBatches', `🎓 ${bCount} Active ${bCount === 1 ? 'Batch' : 'Batches'}`);
+      setText('statMocks', `⏱️ ${st.mocks || 0} CBT Mock Tests`);
+      setText('statNotifs', `📢 ${nCount} Live Notifications`);
+      setText('cntAllBatches', bCount);
+      setText('heroMainBtn', session ? 'Go to My Study Dashboard →' : 'Login / Start Practice →');
+    }
+
+    function userHasBatchAccess(batchName) {
+      if (!session) return false;
+      const ub = (session.batches || []).map(b => String(b).trim().toLowerCase());
+      if (ub.includes('all')) return true;
+      return ub.includes(String(batchName || '').trim().toLowerCase());
+    }
+
+    function renderPublicBatches() {
+      const batches = publicHomeData.batches || [];
+      const tabBar = document.getElementById('homeBatchTabs');
+      const grid = document.getElementById('homeBatchGrid');
+      if (!tabBar || !grid) return;
+
+      tabBar.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'batch-big-tab' + (activeHomeBatchTab === 'ALL' ? ' active' : '');
+      allBtn.textContent = `All Batches (${batches.length})`;
+      allBtn.onclick = () => { activeHomeBatchTab = 'ALL'; renderPublicBatches(); };
+      tabBar.appendChild(allBtn);
+
+      batches.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'batch-big-tab' + (activeHomeBatchTab === b.name ? ' active' : '');
+        btn.textContent = b.name;
+        btn.onclick = () => { activeHomeBatchTab = b.name; renderPublicBatches(); };
+        tabBar.appendChild(btn);
+      });
+
+      const shown = batches.filter(b => activeHomeBatchTab === 'ALL' || b.name === activeHomeBatchTab);
+      grid.innerHTML = '';
+
+      if (!shown.length) {
+        grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">Active batches will appear here once added.</div>';
+        return;
+      }
+
+      shown.forEach((b, idx) => {
+        const hasAccess = session ? userHasBatchAccess(b.name) : false;
+        const card = document.createElement('div');
+        card.className = 'home-batch-card';
+        card.innerHTML = `
+          <div>
+            <div class="home-batch-banner banner-${idx % 4}">
+              <div class="banner-top">
+                <span class="banner-pill">VIJAYPATH BATCH</span>
+                <span class="badge ${session ? (hasAccess ? 'badge-premium' : 'badge-free') : 'badge-premium'}">
+                  ${session ? (hasAccess ? '✓ Enrolled' : '🔒 Locked') : '● BATCH LIVE'}
+                </span>
+              </div>
+              <div class="home-batch-name">${escapeHtml(b.name)}</div>
+            </div>
+            <div class="home-batch-body">${escapeHtml(b.description || 'Chapter-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
+          </div>
+          <div class="home-batch-foot">
+            <span style="font-size:11px;font-weight:700;color:var(--green);">Bilingual (EN + ਪੰਜਾਬੀ)</span>
+            <button class="btn-card ${session && !hasAccess ? 'btn-card-amber' : ''}">
+              ${session ? (hasAccess ? 'Open Batch →' : '🔒 Purchase / Contact') : 'Join / Login →'}
+            </button>
+          </div>
+        `;
+        card.querySelector('button').onclick = () => {
+          if (!session) openAuthModal('register', b.name);
+          else if (hasAccess) enterDashboard('CHAPTERS');
+          else openPurchaseModal(b.name);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // Renders ALL Active Batches ONLY inside the "All Batches" Sidebar/Bottom Tab
+    function renderLoggedInBatches() {
+      const batches = publicHomeData.batches || [];
+      setText('cntAllBatches', batches.length);
+
+      const fullGrid = document.getElementById('loggedBatchGrid');
+      if (!fullGrid) return;
+      fullGrid.innerHTML = '';
+
+      if (!batches.length) {
+        fullGrid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No active batches found.</div>';
+        return;
+      }
+
+      batches.forEach((b, idx) => {
+        const hasAccess = userHasBatchAccess(b.name);
+        const card = document.createElement('div');
+        card.className = 'home-batch-card';
+        card.innerHTML = `
+          <div>
+            <div class="home-batch-banner banner-${idx % 4}">
+              <div class="banner-top">
+                <span class="banner-pill">VIJAYPATH BATCH</span>
+                <span class="badge ${hasAccess ? 'badge-premium' : 'badge-free'}">
+                  ${hasAccess ? '✓ Enrolled' : '🔒 Locked'}
+                </span>
+              </div>
+              <div class="home-batch-name">${escapeHtml(b.name)}</div>
+            </div>
+            <div class="home-batch-body">${escapeHtml(b.description || 'Chapter-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
+          </div>
+          <div class="home-batch-foot">
+            <span style="font-size:11px;font-weight:700;color:${hasAccess ? 'var(--green)' : 'var(--amber)'};">
+              ${hasAccess ? 'Access Active' : 'Subscription Required'}
+            </span>
+            <button class="btn-card ${!hasAccess ? 'btn-card-amber' : ''}">
+              ${hasAccess ? 'Open Practice →' : '🔒 Purchase / Contact'}
+            </button>
+          </div>
+        `;
+        card.querySelector('button').onclick = () => {
+          if (!hasAccess) {
+            openPurchaseModal(b.name);
+          } else {
+            const sel = document.getElementById('filterBatch');
+            if (sel && Array.from(sel.options).some(o => o.value === b.name)) sel.value = b.name;
+            switchView('CHAPTERS', 'ALL');
+          }
+        };
+        fullGrid.appendChild(card);
+      });
+    }
+
+    function renderPublicNotifications() {
+      renderNotificationListInto('homeNotifCatBar', 'homeNotifGrid', publicHomeData.notifications || [], activeHomeNotifCat, (cat) => {
+        activeHomeNotifCat = cat;
+        renderPublicNotifications();
+      });
+    }
+
+    function renderNotificationsView() {
+      const list = (catalog && catalog.notifications && catalog.notifications.length)
+        ? catalog.notifications
+        : (publicHomeData.notifications || []);
+      renderNotificationListInto('notifCategoryBar', 'notifGrid', list, activeNotifCategory, (cat) => {
+        activeNotifCategory = cat;
+        renderNotificationsView();
+      });
+    }
+
+    function renderNotificationListInto(catBarId, gridId, list, selectedCat, onSelectCat) {
+      const catBar = document.getElementById(catBarId);
+      const grid = document.getElementById(gridId);
+      if (!catBar || !grid) return;
+
+      const cats = ['ALL'];
+      list.forEach(n => { if (n.category && !cats.includes(n.category)) cats.push(n.category); });
+      if (!cats.includes(selectedCat)) selectedCat = 'ALL';
+
+      catBar.innerHTML = '';
+      cats.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'notif-cat-pill' + (selectedCat === c ? ' active' : '');
+        btn.textContent = c === 'ALL' ? 'All Updates' : c;
+        btn.onclick = () => onSelectCat(c);
+        catBar.appendChild(btn);
+      });
+
+      const filtered = list.filter(n => selectedCat === 'ALL' || n.category === selectedCat);
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No active notifications available right now.</div>';
+        return;
+      }
+
+      filtered.forEach(n => {
+        const isLive = /LIVE|OUT|CARD/i.test(n.statusBadge);
+        const badgeCls = isLive ? 'notif-status notif-live' : 'notif-status notif-soon';
+        const actionHtml = n.downloadUrl
+          ? `<a class="notif-dl-link" href="${escapeHtml(n.downloadUrl)}" target="_blank" rel="noopener">⬇ Download PDF →</a>`
+          : `<span style="color:var(--muted);font-size:11px;font-weight:700;">PDF Coming Soon</span>`;
+
+        const card = document.createElement('div');
+        card.className = 'notif-card';
+        card.innerHTML = `
+          <div>
+            <div class="notif-card-top">
+              <div class="notif-emblem">📄</div>
+              <span class="${badgeCls}">${escapeHtml(n.statusBadge)}</span>
+            </div>
+            <div class="notif-title">${escapeHtml(n.title)}</div>
+            <div class="notif-desc">${escapeHtml(n.details)}</div>
+          </div>
+          <div class="notif-foot">
+            <span class="notif-date">${escapeHtml(n.publishDate || n.category)}</span>
+            ${actionHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function showPublicHome(keepSession) {
+      stopTimer();
+      closeSidebar();
+      document.getElementById('publicHomeSection').classList.remove('hidden');
+      document.getElementById('portalShell').classList.add('hidden');
+      document.getElementById('menuToggleBtn').classList.add('hidden');
+      document.getElementById('authModalBackdrop').classList.add('hidden');
+
+      const isLoggedIn = Boolean(keepSession && session);
+      document.getElementById('guestTopNav').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('guestTopActions').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('userTopActions').classList.toggle('hidden', !isLoggedIn);
+      renderPublicHomeStats();
+      renderPublicBatches();
+
+      openContactPopup('welcome');
+    }
+
+    function handleBrandClick() {
+      if (session) enterDashboard();
+      else showPublicHome(false);
+    }
+
+    function handleHeroMainAction() {
+      if (session) enterDashboard();
+      else openAuthModal('login');
+    }
+
+    function openPortalFeature(view) {
+      if (session) enterDashboard(view);
+      else { pendingFeatureAfterLogin = view; openAuthModal('login'); }
+    }
+
+    function scrollToHomeSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openAuthModal(tab, preselectBatch) {
+      closeContactPopup();
+      switchAuthTab(tab || 'login');
+      if (preselectBatch) {
+        const sel = document.getElementById('regBatch');
+        if (sel) sel.value = preselectBatch;
+      }
+      document.getElementById('authModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModalBackdrop').classList.add('hidden');
+      hideMsg('authMsg');
+    }
+
+    // =========================================================================
+    // 4. SIDEBAR DRAWER & AUTHENTICATION
+    // =========================================================================
+    function toggleSidebar() {
+      const sb = document.getElementById('leftSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      const willOpen = !sb.classList.contains('open');
+      sb.classList.toggle('open', willOpen);
+      if (bd) bd.classList.toggle('show', willOpen);
+    }
+
+    function closeSidebar() {
+      const sb = document.getElementById('leftSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('show');
+    }
+
+    function prefillSavedCredentials() {
+      try {
+        const raw = localStorage.getItem(SAVED_CRED_KEY);
+        if (!raw) return;
+        const creds = JSON.parse(raw);
+        if (creds.mobile) document.getElementById('loginMobile').value = creds.mobile;
+        if (creds.password) document.getElementById('loginPass').value = creds.password;
+      } catch (e) {}
+    }
+
+    function persistCredentials(mobile, password, name, shouldSave) {
+      if (shouldSave) {
+        localStorage.setItem(SAVED_CRED_KEY, JSON.stringify({ mobile, password }));
+        try {
+          if (window.PasswordCredential && navigator.credentials) {
+            const cred = new PasswordCredential({ id: mobile, password: password, name: name || mobile });
+            navigator.credentials.store(cred).catch(() => {});
+          }
+        } catch (e) {}
+      } else {
+        localStorage.removeItem(SAVED_CRED_KEY);
+      }
+    }
+
+    function saveSessionState(userObj, shouldRemember) {
+      session = userObj;
+      if (shouldRemember) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+        sessionStorage.removeItem(STORAGE_KEY);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? 'Hide' : 'Show';
+    }
+
+    function switchAuthTab(mode) {
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabReg').classList.toggle('active', mode === 'register');
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+      hideMsg('authMsg');
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('regBtn');
+      btn.disabled = true; btn.textContent = 'Please wait...';
+      hideMsg('authMsg');
+      try {
+        const name = document.getElementById('regName').value.trim();
+        const batch = document.getElementById('regBatch').value.trim();
+        const mobile = document.getElementById('regMobile').value.trim();
+        const password = document.getElementById('regPass').value.trim();
+        const shouldSave = document.getElementById('rememberReg').checked;
+        const data = await apiCall({ action: 'register', name, batch, mobile, password });
+        persistCredentials(mobile, password, data.user.name, shouldSave);
+        saveSessionState({ ...data.user, password }, shouldSave);
+        closeAuthModal();
+        enterDashboard(pendingFeatureAfterLogin || 'CHAPTERS');
+        pendingFeatureAfterLogin = '';
+      } catch (err) {
+        showMsg('authMsg', err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Register & Start Free';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'Please wait...';
+      hideMsg('authMsg');
+      try {
+        const mobile = document.getElementById('loginMobile').value.trim();
+        const password = document.getElementById('loginPass').value.trim();
+        const shouldSave = document.getElementById('rememberLogin').checked;
+        const data = await apiCall({ action: 'login', mobile, password });
+        persistCredentials(mobile, password, data.user.name, shouldSave);
+        saveSessionState({ ...data.user, password }, shouldSave);
+        closeAuthModal();
+        enterDashboard(pendingFeatureAfterLogin || 'CHAPTERS');
+        pendingFeatureAfterLogin = '';
+      } catch (err) {
+        showMsg('authMsg', err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Login to VijayPath Education';
+      }
+    }
+
+    function logout() {
+      stopTimer();
+      closeSidebar();
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      session = null;
+      catalog = null;
+      prefillSavedCredentials();
+      showPublicHome(false);
+    }
+
+    function enterDashboard(initialView) {
+      document.getElementById('publicHomeSection').classList.add('hidden');
+      document.getElementById('authModalBackdrop').classList.add('hidden');
+      document.getElementById('contactModalBackdrop').classList.add('hidden');
+      document.getElementById('guestTopNav').classList.add('hidden');
+      document.getElementById('guestTopActions').classList.add('hidden');
+      document.getElementById('userTopActions').classList.remove('hidden');
+      document.getElementById('menuToggleBtn').classList.remove('hidden');
+      document.getElementById('portalShell').classList.remove('hidden');
+      document.getElementById('mobileBottomNav').classList.add('visible-on-mobile');
+
+      if (initialView) activeView = initialView;
+      updateUserHeader();
+      renderLoggedInBatches();
+      loadCatalog();
+    }
+
+    function updateUserHeader() {
+      const firstName = (session.name || 'Student').trim();
+      const initial = firstName.charAt(0).toUpperCase();
+      setText('navUserName', `Hi, ${firstName}`);
+      setText('navAvatar', initial);
+      setText('mSideUserName', `Hi, ${firstName}`);
+      setText('mSideAvatar', initial);
+
+      const userBatches = session.batches || [];
+      ['navBatchBadge', 'mSideBatchBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (userBatches.length > 0) {
+          el.classList.remove('hidden');
+          el.textContent = userBatches.length === 1 ? `🎓 ${userBatches[0]}` : `🎓 ${userBatches.length} Batches`;
+          el.title = userBatches.join(', ');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const batchCol = document.getElementById('colFilterBatch');
+      const batchSel = document.getElementById('filterBatch');
+      const nonAllBatches = userBatches.filter(b => b.toLowerCase() !== 'all');
+      if (nonAllBatches.length > 1) {
+        batchCol.classList.remove('hidden');
+        const prevVal = batchSel.value;
+        batchSel.innerHTML = '<option value="ALL">All My Batches</option>';
+        nonAllBatches.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b; opt.textContent = b;
+          batchSel.appendChild(opt);
+        });
+        if (nonAllBatches.includes(prevVal)) batchSel.value = prevVal;
+      } else {
+        batchCol.classList.add('hidden');
+        batchSel.value = 'ALL';
+      }
+
+      ['navPlanBadge', 'mSidePlanBadge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (!badge) return;
+        badge.className = 'badge' + (id === 'navPlanBadge' ? ' desktop-only' : '');
+        if (session.isPremium) {
+          badge.classList.add('badge-premium');
+          badge.textContent = `PREMIUM · Valid till ${session.validTill}`;
+        } else if (session.plan === 'EXPIRED') {
+          badge.classList.add('badge-expired');
+          badge.textContent = `EXPIRED (${session.validTill}) · Free`;
+        } else {
+          badge.classList.add('badge-free');
+          badge.textContent = 'FREE ACCESS';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. CATALOG, SIDEBAR, DASHBOARD & LEADERBOARD
+    // =========================================================================
+    async function loadCatalog() {
+      const grid = document.getElementById('cardsGrid');
+      if (grid) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">Please wait.</div>';
+      hideMsg('dashBanner');
+
+      try {
+        const data = await apiCall({
+          action: 'getCatalog',
+          mobile: session.mobile,
+          password: session.password
+        });
+        const keepLocal = Boolean(localStorage.getItem(STORAGE_KEY));
+        saveSessionState({ ...session, ...data.user }, keepLocal);
+        updateUserHeader();
+
+        catalog = data;
+        populateExamFilter(data.exams || []);
+        renderSidebar();
+        renderLoggedInBatches();
+        switchView(activeView, activeSubject);
+      } catch (err) {
+        showMsg('dashBanner', err.message, true);
+        if (grid) grid.innerHTML = '';
+      }
+    }
+
+    function populateExamFilter(exams) {
+      const sel = document.getElementById('filterExam');
+      if (!sel) return;
+      sel.innerHTML = '<option value="ALL">All Exams</option>';
+      exams.forEach(ex => {
+        const opt = document.createElement('option');
+        opt.value = ex; opt.textContent = ex;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderSidebar() {
+      if (!catalog) return;
+      const subjNames = Object.keys(catalog.subjects || {}).sort();
+      const wrap = document.getElementById('sidebarSubjects');
+      wrap.innerHTML = '';
+
+      let totalChapters = 0;
+      subjNames.forEach(name => {
+        const chCount = Object.keys(catalog.subjects[name] || {}).length;
+        totalChapters += chCount;
+        const btn = document.createElement('button');
+        btn.className = 'side-item' + (activeView === 'CHAPTERS' && activeSubject === name ? ' active' : '');
+        btn.innerHTML = `<span>📘 ${escapeHtml(name)}</span><span class="side-count">${chCount}</span>`;
+        btn.onclick = () => switchView('CHAPTERS', name);
+        wrap.appendChild(btn);
+      });
+
+      setText('cntAllBatches', (publicHomeData.batches || []).length);
+      setText('cntChapters', totalChapters);
+      setText('cntExams', Object.keys(catalog.examsCatalog || {}).length);
+      setText('cntMocks', (catalog.mocks || []).length);
+      setText('cntNotifs', (catalog.notifications || publicHomeData.notifications || []).length);
+
+      document.getElementById('navBatches').classList.toggle('active', activeView === 'BATCHES');
+      document.getElementById('navChapters').classList.toggle('active', activeView === 'CHAPTERS' && activeSubject === 'ALL');
+      document.getElementById('navExams').classList.toggle('active', activeView === 'EXAMS');
+      document.getElementById('navMocks').classList.toggle('active', activeView === 'MOCKS');
+      document.getElementById('navLeaderboard').classList.toggle('active', activeView === 'LEADERBOARD');
+      document.getElementById('navNotifications').classList.toggle('active', activeView === 'NOTIFICATIONS');
+
+      // Sync Mobile Bottom Navigation Bar active state
+      const mMap = {
+        mNavBatches: activeView === 'BATCHES',
+        mNavChapters: activeView === 'CHAPTERS' || activeView === 'EXAMS',
+        mNavMocks: activeView === 'MOCKS',
+        mNavLeaderboard: activeView === 'LEADERBOARD',
+        mNavNotifications: activeView === 'NOTIFICATIONS'
+      };
+      Object.keys(mMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', mMap[id]);
+      });
+    }
+
+    function switchView(view, subjectName) {
+      stopTimer();
+      closeSidebar();
+      activeView = view;
+      activeSubject = subjectName || 'ALL';
+
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('mobileBottomNav').classList.add('visible-on-mobile');
+
+      const isDash = (view === 'CHAPTERS' || view === 'EXAMS' || view === 'MOCKS');
+      document.getElementById('dashboardSection').classList.toggle('hidden', !isDash);
+      document.getElementById('loggedBatchesSection').classList.toggle('hidden', view !== 'BATCHES');
+      document.getElementById('notificationsSection').classList.toggle('hidden', view !== 'NOTIFICATIONS');
+      document.getElementById('leaderboardSection').classList.toggle('hidden', view !== 'LEADERBOARD');
+
+      renderSidebar();
+      if (view === 'BATCHES') renderLoggedInBatches();
+      else if (view === 'NOTIFICATIONS') renderNotificationsView();
+      else if (view === 'LEADERBOARD') openLeaderboardSection();
+      else renderActiveDashboard();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToDashboard() {
+      stopTimer();
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('loggedBatchesSection').classList.add('hidden');
+      document.getElementById('notificationsSection').classList.add('hidden');
+      document.getElementById('leaderboardSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+      document.getElementById('mobileBottomNav').classList.add('visible-on-mobile');
+    }
+
+    function matchesBatchFilter(itemBatches, selectedBatch) {
+      if (!selectedBatch || selectedBatch === 'ALL') return true;
+      const normSel = selectedBatch.toLowerCase();
+      const arr = (itemBatches || []).map(b => String(b).trim().toLowerCase());
+      return arr.length === 0 || arr.includes('all') || arr.includes(normSel);
+    }
+
+    function matchesTypeFilter(itemType, selectedType) {
+      if (!selectedType || selectedType === 'ALL') return true;
+      return String(itemType || '').trim().toLowerCase() === selectedType.toLowerCase();
+    }
+
+    function formatDurationLabel(mins) {
+      const m = Number(mins || 0);
+      if (!m || m <= 0) return 'No Time Limit';
+      if (m < 60) return `${m} Mins`;
+      const hrs = Number((m / 60).toFixed(2));
+      return `${m} Mins (${hrs} ${hrs === 1 ? 'Hr' : 'Hrs'})`;
+    }
+
+    function renderActiveDashboard() {
+      if (!catalog) return;
+      const hasMultiBatch = !document.getElementById('colFilterBatch').classList.contains('hidden');
+      document.getElementById('colFilterType').classList.toggle('hidden', activeView !== 'CHAPTERS');
+      document.getElementById('colFilterDiff').classList.toggle('hidden', activeView === 'MOCKS');
+      document.getElementById('colFilterExam').classList.toggle('hidden', activeView !== 'CHAPTERS');
+      document.getElementById('colQuizMode').classList.toggle('hidden', activeView === 'MOCKS');
+      document.getElementById('filtersStrip').classList.toggle('hidden', activeView === 'MOCKS' && !hasMultiBatch);
+
+      if (activeView === 'CHAPTERS') renderChapterCards();
+      else if (activeView === 'EXAMS') renderExamCards();
+      else if (activeView === 'MOCKS') renderMockCards();
+    }
+
+    function renderChapterCards() {
+      const batchFilter = document.getElementById('filterBatch').value;
+      const typeFilter = document.getElementById('filterType').value;
+      const diffFilter = document.getElementById('filterDifficulty').value;
+      const examFilter = document.getElementById('filterExam').value;
+      const searchQ = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      setText('dashHeading', activeSubject === 'ALL' ? 'Chapter-Wise Practice' : activeSubject);
+      setText('dashSubheading', 'Select any topic below to practice Bilingual MCQs');
+
+      const subjectsToShow = activeSubject === 'ALL' ? Object.keys(catalog.subjects || {}).sort() : [activeSubject];
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+      let idx = 0;
+
+      subjectsToShow.forEach(subjName => {
+        const chaptersObj = catalog.subjects[subjName] || {};
+        Object.keys(chaptersObj).sort().forEach(chName => {
+          if (searchQ && !chName.toLowerCase().includes(searchQ) && !subjName.toLowerCase().includes(searchQ)) return;
+          const ch = chaptersObj[chName];
+          const filtered = ch.items.filter(item =>
+            matchesBatchFilter(item.batches, batchFilter) &&
+            matchesTypeFilter(item.qType, typeFilter) &&
+            (diffFilter === 'ALL' || item.difficulty === diffFilter) &&
+            (examFilter === 'ALL' || (item.exams || []).includes(examFilter))
+          );
+          if (!filtered.length) return;
+
+          const unlockedCnt = filtered.filter(x => !x.locked).length;
+          const lockedCnt = filtered.filter(x => x.locked).length;
+          const isFullyLocked = (unlockedCnt === 0 && lockedCnt > 0);
+          const ids = filtered.map(x => x.id);
+
+          const card = document.createElement('div');
+          card.className = 'study-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-banner banner-${idx++ % 4}">
+                <div class="banner-top">
+                  <span class="banner-pill">${escapeHtml(subjName)}</span>
+                  <span class="badge ${lockedCnt > 0 ? 'badge-free' : 'badge-premium'}">${isFullyLocked ? '🔒 Locked' : (lockedCnt > 0 ? '🔒 Partial Lock' : '✓ Open')}</span>
+                </div>
+                <div class="banner-title">${escapeHtml(chName)}</div>
+              </div>
+              <div class="card-body">
+                <div class="card-meta-top">
+                  <span class="card-category">${escapeHtml(subjName)}</span>
+                  <span class="card-mode-pill">EN | ਪੰਜਾਬੀ</span>
+                </div>
+                <div class="card-stats">
+                  <div>📝 Total Questions: <strong>${filtered.length}</strong></div>
+                  <div>✅ Unlocked: <strong>${unlockedCnt}</strong> ${lockedCnt > 0 ? `&nbsp;|&nbsp; 🔒 Locked: <strong>${lockedCnt}</strong>` : ''}</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="access-info">
+                <span class="access-main">${lockedCnt === 0 ? 'Free' : (unlockedCnt > 0 ? unlockedCnt + ' Free' : 'Locked')}</span>
+                <span class="access-sub ${lockedCnt > 0 ? 'warn' : ''}">${lockedCnt === 0 ? 'All MCQs Unlocked' : '🔒 ' + lockedCnt + ' Premium Locked'}</span>
+              </div>
+              <div class="card-cta-wrap">
+                <button class="btn-card ${isFullyLocked ? 'btn-card-amber' : ''}">${isFullyLocked ? '🔒 Unlock Now' : 'Start Practice'}</button>
+                <button class="btn-card-arrow">›</button>
+              </div>
+            </div>
+          `;
+          const openFn = () => {
+            if (isFullyLocked) { openPurchaseModal(`${subjName} — ${chName}`); return; }
+            launchQuiz({
+              subject: subjName, chapter: chName, ids: ids,
+              mode: document.getElementById('quizMode').value,
+              posMark: 1, negMark: 0.25, durationMins: 0, mockId: ''
+            });
+          };
+          card.querySelector('.btn-card').onclick = openFn;
+          card.querySelector('.btn-card-arrow').onclick = openFn;
+          grid.appendChild(card);
+        });
+      });
+
+      if (!grid.children.length) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No chapters published for your batch yet.</div>';
+    }
+
+    function renderExamCards() {
+      const batchFilter = document.getElementById('filterBatch').value;
+      const diffFilter = document.getElementById('filterDifficulty').value;
+      const searchQ = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      setText('dashHeading', 'Exam-Wise Previous Year Questions');
+      setText('dashSubheading', 'Questions organized automatically into CBT Section Tabs');
+
+      const examsObj = catalog.examsCatalog || {};
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+      let idx = 0;
+
+      Object.keys(examsObj).sort().forEach(exName => {
+        if (searchQ && !exName.toLowerCase().includes(searchQ)) return;
+        const ex = examsObj[exName];
+        const filtered = ex.items.filter(item =>
+          matchesBatchFilter(item.batches, batchFilter) && (diffFilter === 'ALL' || item.difficulty === diffFilter)
+        );
+        if (!filtered.length) return;
+
+        const unlockedCnt = filtered.filter(x => !x.locked).length;
+        const lockedCnt = filtered.filter(x => x.locked).length;
+        const isFullyLocked = (unlockedCnt === 0 && lockedCnt > 0);
+        const ids = filtered.map(x => x.id);
+
+        const segCounts = {};
+        filtered.forEach(item => { const sec = item.section || item.subject || 'General'; segCounts[sec] = (segCounts[sec] || 0) + 1; });
+        const segChipsHtml = Object.keys(segCounts).sort().map(s => `<span class="seg-chip">${escapeHtml(s)}: ${segCounts[s]}</span>`).join('');
+
+        const card = document.createElement('div');
+        card.className = 'study-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-banner banner-${idx++ % 4}">
+              <div class="banner-top">
+                <span class="banner-pill">EXAM PYQ</span>
+                <span class="badge ${lockedCnt > 0 ? 'badge-free' : 'badge-premium'}">${Object.keys(segCounts).length} Sections</span>
+              </div>
+              <div class="banner-title">${escapeHtml(exName)}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta-top"><span class="card-category">CBT Sections</span><span class="card-mode-pill">${filtered.length} Qs</span></div>
+              <div class="seg-chips">${segChipsHtml}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="access-info">
+              <span class="access-main">${unlockedCnt} Unlocked</span>
+              <span class="access-sub ${lockedCnt > 0 ? 'warn' : ''}">${lockedCnt > 0 ? '🔒 ' + lockedCnt + ' Locked' : 'Full Exam Open'}</span>
+            </div>
+            <div class="card-cta-wrap">
+              <button class="btn-card ${isFullyLocked ? 'btn-card-amber' : ''}">${isFullyLocked ? '🔒 Unlock Exam' : 'Attempt Exam'}</button>
+              <button class="btn-card-arrow">›</button>
+            </div>
+          </div>
+        `;
+        const openFn = () => {
+          if (isFullyLocked) { openPurchaseModal(`Exam PYQ — ${exName}`); return; }
+          launchQuiz({
+            subject: 'Exam PYQ', chapter: exName, ids: ids,
+            mode: document.getElementById('quizMode').value,
+            posMark: 1, negMark: 0.25, durationMins: 0, mockId: ''
+          });
+        };
+        card.querySelector('.btn-card').onclick = openFn;
+        card.querySelector('.btn-card-arrow').onclick = openFn;
+        grid.appendChild(card);
+      });
+
+      if (!grid.children.length) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No Exam PYQs published for your batch yet.</div>';
+    }
+
+    function renderMockCards() {
+      const batchFilter = document.getElementById('filterBatch').value;
+      const searchQ = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      setText('dashHeading', 'CBT Mock Tests');
+      setText('dashSubheading', 'Timed mock tests with CBT section tabs, deep analysis & live leaderboard');
+
+      const mocks = (catalog.mocks || []).filter(mk => matchesBatchFilter(mk.batches, batchFilter));
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+
+      mocks.forEach((mk, idx) => {
+        if (searchQ && !mk.mockName.toLowerCase().includes(searchQ) && !mk.examName.toLowerCase().includes(searchQ)) return;
+        const segChipsHtml = Object.keys(mk.segments || {}).sort().map(s => `<span class="seg-chip">${escapeHtml(s)}: ${mk.segments[s]}</span>`).join('');
+        const isFullyLocked = mk.unlockedCount === 0 && mk.lockedCount > 0;
+
+        const card = document.createElement('div');
+        card.className = 'study-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-banner banner-${idx % 4}">
+              <div class="banner-top">
+                <span class="banner-pill">${escapeHtml(mk.examName)}</span>
+                <span class="badge ${isFullyLocked ? 'badge-free' : 'badge-premium'}">${isFullyLocked ? '🔒 Premium Mock' : '✓ Unlocked'}</span>
+              </div>
+              <div class="banner-title">${escapeHtml(mk.mockName)}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta-top">
+                <span class="card-category">⏱ ${escapeHtml(formatDurationLabel(mk.durationMins))}</span>
+                <span class="card-mode-pill">+${mk.posMark} / -${mk.negMark}</span>
+              </div>
+              <div class="card-stats"><div>📝 Questions: <strong>${mk.total}</strong> &nbsp;|&nbsp; Sections: <strong>${Object.keys(mk.segments || {}).length}</strong></div></div>
+              <div class="seg-chips">${segChipsHtml}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="access-info">
+              <span class="access-main">${isFullyLocked ? 'Locked' : (mk.lockedCount === 0 ? 'Free / Open' : mk.unlockedCount + ' Open')}</span>
+              <span class="access-sub ${mk.lockedCount > 0 ? 'warn' : ''}">${mk.lockedCount > 0 ? '🔒 Subscription Required' : 'Ready to Attempt'}</span>
+            </div>
+            <div class="card-cta-wrap">
+              <button class="btn-card ${isFullyLocked ? 'btn-card-amber' : ''}">${isFullyLocked ? '🔒 Unlock Mock' : 'Start CBT Mock'}</button>
+              <button class="btn-card-arrow">›</button>
+            </div>
+          </div>
+        `;
+        const openFn = () => {
+          if (isFullyLocked) { openPurchaseModal(`${mk.examName} — ${mk.mockName}`); return; }
+          launchQuiz({
+            subject: mk.examName, chapter: mk.mockName, ids: mk.ids, mode: 'EXAM',
+            posMark: mk.posMark, negMark: mk.negMark, durationMins: mk.durationMins, mockId: mk.mockId
+          });
+        };
+        card.querySelector('.btn-card').onclick = openFn;
+        card.querySelector('.btn-card-arrow').onclick = openFn;
+        grid.appendChild(card);
+      });
+
+      if (!grid.children.length) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No ACTIVE Mock Tests published for your batch yet.</div>';
+    }
+
+    // --- STANDALONE & IN-QUIZ LEADERBOARD ---
+    async function openLeaderboardSection() {
+      const sel = document.getElementById('lbTestSelect');
+      const box = document.getElementById('standaloneLbBox');
+      box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Please wait.</div>';
+      try {
+        const data = await apiCall({ action: 'getLeaderboard', mobile: session.mobile, password: session.password });
+        const tests = data.tests || [];
+        if (!tests.length) {
+          sel.innerHTML = '<option value="">No attempts recorded yet</option>';
+          box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Submit any Mock Test or Chapter Test to appear on the Leaderboard.</div>';
+          return;
+        }
+        sel.innerHTML = '';
+        tests.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.testKey; opt.textContent = `${t.label} (${t.attempts} attempts)`;
+          sel.appendChild(opt);
+        });
+        sel.value = data.selectedKey || tests[0].testKey;
+        renderLeaderboardHtml(box, data.leaderboard);
+      } catch (err) {
+        box.innerHTML = `<div class="alert alert-err">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function loadStandaloneLeaderboard(testKey) {
+      if (!testKey) return;
+      const box = document.getElementById('standaloneLbBox');
+      box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Please wait.</div>';
+      try {
+        const data = await apiCall({ action: 'getLeaderboard', mobile: session.mobile, password: session.password, testKey });
+        renderLeaderboardHtml(box, data.leaderboard);
+      } catch (err) {
+        box.innerHTML = `<div class="alert alert-err">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderLeaderboardHtml(container, lb) {
+      if (!container) return;
+      if (!lb || !lb.entries || !lb.entries.length) {
+        container.innerHTML = '<div style="color:var(--muted);font-size:13px;">No leaderboard records yet for this test.</div>';
+        return;
+      }
+
+      const myInfo = lb.myRank ? `Your Best Rank: <strong>#${lb.myRank} / ${lb.totalParticipants}</strong> &nbsp;|&nbsp; Percentile: <strong>${lb.myPercentile}%</strong> &nbsp;|&nbsp; ` : '';
+      const rowsHtml = lb.entries.map(e => {
+        const rkCls = e.rank <= 3 ? `rank-pill rank-${e.rank}` : 'rank-pill';
+        const medal = e.rank === 1 ? '🥇 ' : (e.rank === 2 ? '🥈 ' : (e.rank === 3 ? '🥉 ' : ''));
+        return `
+          <tr class="${e.isMe ? 'lb-row-me' : ''}">
+            <td><span class="${rkCls}">${medal}#${e.rank}</span></td>
+            <td>${escapeHtml(e.name)} ${e.isMe ? '<span class="badge badge-premium" style="margin-left:4px;">You</span>' : ''}
+              <div style="font-size:10px;color:var(--muted);">${escapeHtml(e.maskedMobile)}</div>
+            </td>
+            <td><strong>${e.score}</strong></td>
+            <td style="color:var(--green);font-weight:700;">${e.correct}/${e.total}</td>
+            <td>${e.accuracy}%</td>
+            <td>${escapeHtml(e.timeText || '—')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:14px;">🏆 Top Performers</strong>
+          <span style="font-size:12px;color:var(--muted);">${myInfo}Top Score: <strong>${lb.topScore}</strong> &nbsp;|&nbsp; Avg Score: <strong>${lb.avgScore}</strong></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="lb-table">
+            <thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Correct</th><th>Accuracy</th><th>Time</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. CBT QUIZ ENGINE + BILINGUAL ANTI-COPY CANVAS + DEEP ANALYSIS
+    // =========================================================================
+    function setLanguageView(mode) {
+      langView = mode;
+      syncLangButtons();
+      if (!document.getElementById('quizSection').classList.contains('hidden')) renderQuestion();
+    }
+
+    function syncLangButtons() {
+      ['EN', 'PB', 'PARALLEL'].forEach(m => {
+        const btn = document.getElementById('langBtn' + m);
+        if (btn) btn.classList.toggle('active', langView === m);
+      });
+    }
+
+    function createProtectedTextImage(linesOrBullets, opts) {
+      const cfg = Object.assign({
+        width: 600, fontSize: 15, lineHeight: 24, color: '#111827',
+        bgColor: '#fbfcfe', bold: false, isBullets: false, watermark: 'VijayPath Education'
+      }, opts || {});
+
+      const dpr = Math.min(window.devicePixelRatio || 2, 2.5);
+      const padX = 10, padY = 9, bulletIndent = cfg.isBullets ? 16 : 0;
+      const maxTextWidth = Math.max(170, cfg.width - padX * 2 - bulletIndent);
+      const fontSpec = `${cfg.bold ? '700 ' : '400 '}${cfg.fontSize}px Verdana, "Noto Sans Gurmukhi", sans-serif`;
+
+      const mCtx = document.createElement('canvas').getContext('2d');
+      mCtx.font = fontSpec;
+
+      const wrappedLines = [];
+      const items = Array.isArray(linesOrBullets) ? linesOrBullets : String(linesOrBullets || '').split(/\r?\n/);
+
+      items.forEach((rawLine, itemIdx) => {
+        const text = String(rawLine || '').trim();
+        if (!text) { if (!cfg.isBullets) wrappedLines.push({ text: '', bullet: false }); return; }
+        const words = text.split(/\s+/);
+        let curLine = '', firstLineOfItem = true;
+        for (let w = 0; w < words.length; w++) {
+          const testLine = curLine ? (curLine + ' ' + words[w]) : words[w];
+          if (mCtx.measureText(testLine).width <= maxTextWidth) {
+            curLine = testLine;
+          } else {
+            if (curLine) {
+              wrappedLines.push({ text: curLine, bullet: cfg.isBullets && firstLineOfItem });
+              firstLineOfItem = false;
+              curLine = words[w];
+            } else {
+              wrappedLines.push({ text: words[w], bullet: cfg.isBullets && firstLineOfItem });
+              firstLineOfItem = false;
+              curLine = '';
+            }
+          }
+        }
+        if (curLine) wrappedLines.push({ text: curLine, bullet: cfg.isBullets && firstLineOfItem });
+        if (cfg.isBullets && itemIdx < items.length - 1) wrappedLines.push({ text: '', bullet: false, smallGap: true });
+      });
+
+      if (!wrappedLines.length) wrappedLines.push({ text: '—', bullet: false });
+      let contentHeight = padY * 2;
+      wrappedLines.forEach(l => { contentHeight += l.smallGap ? 6 : cfg.lineHeight; });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(cfg.width * dpr);
+      canvas.height = Math.round(contentHeight * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = cfg.bgColor;
+      ctx.fillRect(0, 0, cfg.width, contentHeight);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(90, 75, 218, 0.045)';
+      ctx.font = '700 12px Verdana, sans-serif';
+      ctx.translate(cfg.width / 2, contentHeight / 2);
+      ctx.rotate(-0.18);
+      ctx.textAlign = 'center';
+      ctx.fillText(cfg.watermark, 0, 4);
+      ctx.restore();
+
+      ctx.font = fontSpec;
+      ctx.fillStyle = cfg.color;
+      ctx.textBaseline = 'top';
+
+      let y = padY;
+      wrappedLines.forEach(line => {
+        if (line.smallGap) { y += 6; return; }
+        if (line.bullet) { ctx.fillStyle = '#5a4bda'; ctx.fillText('•', padX + 2, y); ctx.fillStyle = cfg.color; }
+        ctx.fillText(line.text, padX + bulletIndent, y);
+        y += cfg.lineHeight;
+      });
+
+      const img = document.createElement('img');
+      img.src = canvas.toDataURL('image/png');
+      img.className = 'protected-img';
+      img.alt = 'Protected content';
+      img.draggable = false;
+      img.setAttribute('oncontextmenu', 'return false');
+      return img;
+    }
+
+    function splitExplanationToBullets(raw) {
+      return String(raw || '').split(/\r?\n/).map(s => s.trim().replace(/^(?:[-•*●▪▫]+|\d+[\.\)])\s*/, '').trim()).filter(Boolean);
+    }
+
+    async function launchQuiz(cfg) {
+      hideMsg('dashBanner');
+      try {
+        const data = await apiCall({
+          action: 'getQuestionsByIds',
+          mobile: session.mobile, password: session.password,
+          ids: cfg.ids, mockId: cfg.mockId || ''
+        });
+        if (!data.questions || !data.questions.length) {
+          showMsg('dashBanner', 'No questions found for this test.', true);
+          return;
+        }
+
+        const sectionList = [];
+        data.questions.forEach(q => {
+          const sec = q.section || q.subject || 'General';
+          if (!sectionList.includes(sec)) sectionList.push(sec);
+        });
+
+        const testKey = cfg.mockId
+          ? `MOCK::${cfg.mockId}::${cfg.chapter}`
+          : (cfg.subject === 'Exam PYQ' ? `EXAM::${cfg.chapter}` : `CHAPTER::${cfg.subject}::${cfg.chapter}`);
+
+        quizReviewFilter = 'ALL';
+        quizElapsedSec = 0;
+
+        quiz = {
+          testKey, subject: cfg.subject, chapter: cfg.chapter, mode: cfg.mode,
+          posMark: cfg.posMark || 1, negMark: cfg.negMark || 0.25,
+          questions: data.questions,
+          segments: sectionList.length > 1 ? ['ALL', ...sectionList] : [sectionList[0]],
+          activeSegment: sectionList[0],
+          filteredIndices: [], posInSegment: 0, answers: {}, submitted: false,
+          totalDurationSec: (cfg.durationMins || 0) * 60,
+          secondsLeft: (cfg.durationMins || 0) * 60
+        };
+
+        setText('quizTitle', `${cfg.subject} — ${cfg.chapter}`);
+        setText('quizSubTitle', cfg.mode === 'PRACTICE' ? 'Practice Mode (Instant feedback)' : `CBT Test Mode (+${quiz.posMark} Correct, -${quiz.negMark} Wrong)`);
+        setText('lblPos', `Correct (+${quiz.posMark})`);
+        setText('lblNeg', `Wrong (-${quiz.negMark})`);
+        document.getElementById('resultSummary').classList.add('hidden');
+        document.getElementById('submitBtn').classList.remove('hidden');
+
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('loggedBatchesSection').classList.add('hidden');
+        document.getElementById('notificationsSection').classList.add('hidden');
+        document.getElementById('leaderboardSection').classList.add('hidden');
+        document.getElementById('mobileBottomNav').classList.remove('visible-on-mobile');
+        document.getElementById('quizSection').classList.remove('hidden');
+
+        syncLangButtons();
+        setActiveSegment(quiz.activeSegment);
+        startTimerIfNeeded();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showMsg('dashBanner', err.message, true);
+      }
+    }
+
+    function setActiveSegment(segName) {
+      quiz.activeSegment = segName;
+      quiz.filteredIndices = [];
+      quiz.questions.forEach((q, i) => {
+        const sec = q.section || q.subject || 'General';
+        if (segName !== 'ALL' && sec !== segName) return;
+        if (quiz.submitted && quizReviewFilter !== 'ALL' && !q.locked) {
+          const ans = quiz.answers[q.id];
+          if (quizReviewFilter === 'CORRECT' && ans !== q.answer) return;
+          if (quizReviewFilter === 'WRONG' && (!ans || ans === q.answer)) return;
+          if (quizReviewFilter === 'SKIPPED' && ans) return;
+        }
+        quiz.filteredIndices.push(i);
+      });
+      quiz.posInSegment = 0;
+      renderSegmentBar();
+      renderQuestion();
+    }
+
+    function setReviewFilter(mode) {
+      quizReviewFilter = mode;
+      ['ALL', 'CORRECT', 'WRONG', 'SKIPPED'].forEach(m => {
+        const el = document.getElementById('rev' + m);
+        if (el) el.classList.toggle('active', m === mode);
+      });
+      setActiveSegment(quiz.activeSegment);
+    }
+
+    function renderSegmentBar() {
+      const bar = document.getElementById('segmentBar');
+      bar.classList.remove('hidden');
+      bar.innerHTML = '';
+
+      quiz.segments.forEach(seg => {
+        let total = 0, answered = 0;
+        quiz.questions.forEach(q => {
+          const sec = q.section || q.subject || 'General';
+          if (seg === 'ALL' || sec === seg) { total++; if (quiz.answers[q.id]) answered++; }
+        });
+        const btn = document.createElement('button');
+        btn.className = 'cbt-tab' + (quiz.activeSegment === seg ? ' active' : '');
+        btn.innerHTML = `<span>${escapeHtml(seg === 'ALL' ? 'All Sections' : seg)}</span><span class="cbt-pill">${answered}/${total} Attempted</span>`;
+        btn.onclick = () => setActiveSegment(seg);
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById('questionArea');
+      if (!quiz.filteredIndices.length) {
+        setText('qCounter', '0 / 0');
+        document.getElementById('prevBtn').disabled = true;
+        document.getElementById('nextBtn').disabled = true;
+        area.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No questions match this filter in the selected section.</div>';
+        renderPalette();
+        return;
+      }
+
+      const globalIdx = quiz.filteredIndices[quiz.posInSegment];
+      const q = quiz.questions[globalIdx];
+      if (!q) return;
+
+      const segLabel = quiz.activeSegment === 'ALL' ? '' : `${quiz.activeSegment} · `;
+      setText('qCounter', `${segLabel}Q${quiz.posInSegment + 1} / ${quiz.filteredIndices.length}`);
+
+      const sec = q.section || q.subject || 'General';
+      setText('qSubjBadge', (q.section && q.subject && q.section !== q.subject) ? `${sec} · ${q.subject}` : sec);
+
+      const typeBadge = document.getElementById('qTypeBadge');
+      if (q.qType) { typeBadge.textContent = q.qType; typeBadge.classList.remove('hidden'); }
+      else { typeBadge.classList.add('hidden'); }
+
+      const diffBadge = document.getElementById('qDiffBadge');
+      diffBadge.textContent = q.difficulty;
+      diffBadge.className = 'badge badge-' + q.difficulty.toLowerCase();
+
+      const examWrap = document.getElementById('qExamBadgesWrap');
+      examWrap.innerHTML = '';
+      ((q.exams && q.exams.length) ? q.exams : (q.exam ? [q.exam] : [])).forEach(ex => {
+        const sp = document.createElement('span');
+        sp.className = 'badge badge-exam'; sp.textContent = ex;
+        examWrap.appendChild(sp);
+      });
+
+      document.getElementById('prevBtn').disabled = quiz.posInSegment === 0;
+      document.getElementById('nextBtn').disabled = quiz.posInSegment === quiz.filteredIndices.length - 1;
+      area.innerHTML = '';
+
+      if (q.locked) {
+        const mob = PORTAL_CONFIG.CONTACT_MOBILE;
+        const waMsg = encodeURIComponent(`Hello VijayPath Education, I want to purchase/unlock ${q.subject} - ${q.chapter}`);
+        area.innerHTML = `
+          <div class="locked-box">
+            <h3>🔒 Premium Content Locked — Purchase Access</h3>
+            <p>
+              <strong>${escapeHtml(q.subject)} → ${escapeHtml(q.chapter)}</strong><br/>
+              To purchase and unlock all questions, please contact <strong>VijayPath Education</strong>:
+            </p>
+            <div class="locked-inline-actions">
+              <a href="${escapeHtml(PORTAL_CONFIG.TELEGRAM_CHANNEL_URL)}" target="_blank" rel="noopener" style="background:#0088cc;color:#fff;">✈️ Telegram Channel</a>
+              <a href="${escapeHtml(PORTAL_CONFIG.PERSONAL_TELEGRAM_URL)}" target="_blank" rel="noopener" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;">💬 Personal Telegram</a>
+              <a href="tel:+91${escapeHtml(mob)}" style="background:#1b2124;color:#fff;">📞 Call ${escapeHtml(mob)}</a>
+              <a href="https://wa.me/91${escapeHtml(mob)}?text=${waMsg}" target="_blank" rel="noopener" style="background:#059669;color:#fff;">💚 WhatsApp ${escapeHtml(mob)}</a>
+            </div>
+          </div>
+        `;
+        renderPalette();
+        return;
+      }
+
+      const isMobile = window.innerWidth <= 600;
+      const containerW = Math.max(250, area.clientWidth || (window.innerWidth - 52));
+      const isParallel = (langView === 'PARALLEL');
+      const paneWidth = isParallel && window.innerWidth > 900 ? Math.floor((containerW - 44) / 2) : Math.max(230, containerW - 24);
+      const qFont = isMobile ? 14 : 15;
+      const qLine = isMobile ? 22 : 24;
+      const wmText = `VijayPath Education · ${session ? session.mobile : ''}`;
+
+      const qGrid = document.createElement('div');
+      qGrid.className = 'bilingual-grid' + (isParallel ? '' : ' single-col');
+
+      if (langView === 'EN' || isParallel) {
+        const enPane = document.createElement('div');
+        enPane.className = 'lang-pane';
+        enPane.innerHTML = '<div class="lang-pane-label">English</div>';
+        enPane.appendChild(createProtectedTextImage(q.question || q.questionPb || '', { width: paneWidth, fontSize: qFont, lineHeight: qLine, bold: true, watermark: wmText }));
+        qGrid.appendChild(enPane);
+      }
+
+      if (langView === 'PB' || isParallel) {
+        const pbPane = document.createElement('div');
+        pbPane.className = 'lang-pane';
+        pbPane.innerHTML = '<div class="lang-pane-label">ਪੰਜਾਬੀ</div>';
+        const pbText = q.questionPb || (isParallel ? 'ਪੰਜਾਬੀ ਅਨੁਵਾਦ ਜਲਦੀ ਉਪਲਬਧ ਹੋਵੇਗਾ।' : (q.question || ''));
+        pbPane.appendChild(createProtectedTextImage(pbText, { width: paneWidth, fontSize: qFont, lineHeight: qLine + 1, bold: Boolean(q.questionPb), color: q.questionPb ? '#111827' : '#6b7280', watermark: wmText }));
+        qGrid.appendChild(pbPane);
+      }
+      area.appendChild(qGrid);
+
+      const userAns = quiz.answers[q.id] || '';
+      const reveal = quiz.submitted || (quiz.mode === 'PRACTICE' && Boolean(userAns));
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'options-list';
+
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const enOpt = (q.options && q.options[letter]) || '';
+        const pbOpt = (q.optionsPb && q.optionsPb[letter]) || '';
+        if (!enOpt && !pbOpt) return;
+
+        let cls = 'opt-btn';
+        if (reveal) {
+          if (letter === q.answer) cls += ' correct';
+          else if (letter === userAns && userAns !== q.answer) cls += ' wrong';
+        } else if (letter === userAns) cls += ' selected';
+
+        const btn = document.createElement('button');
+        btn.className = cls; btn.disabled = quiz.submitted;
+        btn.onclick = () => selectOption(globalIdx, letter);
+
+        if (isParallel && (enOpt || pbOpt)) {
+          btn.innerHTML = `<strong>${letter})</strong><div class="opt-parallel"><div>${escapeHtml(enOpt || pbOpt)}</div><div class="opt-pb-col">${escapeHtml(pbOpt || '—')}</div></div>`;
+        } else {
+          btn.innerHTML = `<strong>${letter})</strong><span>${escapeHtml(langView === 'PB' ? (pbOpt || enOpt) : (enOpt || pbOpt))}</span>`;
+        }
+        optsWrap.appendChild(btn);
+      });
+      area.appendChild(optsWrap);
+
+      if (reveal) {
+        const expWrap = document.createElement('div');
+        expWrap.className = 'exp-protected-wrap';
+        expWrap.innerHTML = `<div class="exp-head">✓ Correct Answer: ${escapeHtml(q.answer)} &nbsp;|&nbsp; Explanation</div>`;
+
+        const enBullets = splitExplanationToBullets(q.explanation);
+        const pbBullets = splitExplanationToBullets(q.explanationPb);
+
+        if (enBullets.length || pbBullets.length) {
+          const expGrid = document.createElement('div');
+          expGrid.className = 'bilingual-grid' + (isParallel && enBullets.length && pbBullets.length ? '' : ' single-col');
+          expGrid.style.marginBottom = '0';
+          const expW = (isParallel && enBullets.length && pbBullets.length && window.innerWidth > 900) ? Math.floor((containerW - 56) / 2) : Math.max(220, containerW - 34);
+
+          if ((langView === 'EN' || isParallel || !pbBullets.length) && enBullets.length) {
+            const box = document.createElement('div');
+            box.className = 'lang-pane'; box.style.background = '#ffffff';
+            box.appendChild(createProtectedTextImage(enBullets, { width: expW, fontSize: 13, lineHeight: 21, color: '#1f2937', bgColor: '#ffffff', isBullets: true, watermark: wmText }));
+            expGrid.appendChild(box);
+          }
+          if ((langView === 'PB' || isParallel || !enBullets.length) && pbBullets.length) {
+            const box = document.createElement('div');
+            box.className = 'lang-pane'; box.style.background = '#ffffff';
+            box.appendChild(createProtectedTextImage(pbBullets, { width: expW, fontSize: 13.5, lineHeight: 22, color: '#1f2937', bgColor: '#ffffff', isBullets: true, watermark: wmText }));
+            expGrid.appendChild(box);
+          }
+          expWrap.appendChild(expGrid);
+        }
+        area.appendChild(expWrap);
+      }
+
+      renderPalette();
+      renderSegmentBar();
+    }
+
+    function selectOption(globalIdx, letter) {
+      if (quiz.submitted) return;
+      const q = quiz.questions[globalIdx];
+      if (!q) return;
+      if (quiz.mode === 'PRACTICE' && quiz.answers[q.id]) return;
+      quiz.answers[q.id] = letter;
+      renderQuestion();
+    }
+
+    function moveQuestion(step) {
+      const next = quiz.posInSegment + step;
+      if (next >= 0 && next < quiz.filteredIndices.length) {
+        const nextQ = quiz.questions[quiz.filteredIndices[next]];
+        quiz.posInSegment = next;
+        renderQuestion();
+        if (nextQ && nextQ.locked) openPurchaseModal(`${nextQ.subject} — ${nextQ.chapter}`);
+      }
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      setText('paletteTitle', quiz.activeSegment === 'ALL' ? 'Question Palette' : `${quiz.activeSegment} Palette`);
+
+      quiz.filteredIndices.forEach((globalIdx, pos) => {
+        const q = quiz.questions[globalIdx];
+        const btn = document.createElement('button');
+        btn.className = 'pal-btn' + (pos === quiz.posInSegment ? ' current' : '');
+        if (q.locked) {
+          btn.classList.add('locked-item'); btn.textContent = '🔒';
+        } else {
+          btn.textContent = pos + 1;
+          const ans = quiz.answers[q.id];
+          if (quiz.submitted) {
+            if (ans === q.answer) btn.classList.add('res-correct');
+            else if (ans) btn.classList.add('res-wrong');
+          } else if (ans) btn.classList.add('answered');
+        }
+        btn.onclick = () => {
+          quiz.posInSegment = pos;
+          renderQuestion();
+          if (q.locked) openPurchaseModal(`${q.subject} — ${q.chapter}`);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      const f = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${f(h)}:${f(m)}:${f(r)}` : `${f(m)}:${f(r)}`;
+    }
+
+    function formatHumanTime(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      if (h > 0) return `${h}h ${m}m ${r}s`;
+      if (m > 0) return `${m}m ${r}s`;
+      return `${r}s`;
+    }
+
+    function startTimerIfNeeded() {
+      stopTimer();
+      const el = document.getElementById('timerDisplay');
+      el.classList.remove('hidden');
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        quizElapsedSec++;
+        if (quiz.totalDurationSec > 0) {
+          quiz.secondsLeft--;
+          updateTimerText();
+          if (quiz.secondsLeft <= 0) { stopTimer(); if (!quiz.submitted) submitQuiz(); }
+        } else {
+          updateTimerText();
+        }
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const el = document.getElementById('timerDisplay');
+      if (quiz.totalDurationSec > 0) {
+        el.textContent = `⏱ Left ${formatClock(quiz.secondsLeft)}`;
+        el.style.color = quiz.secondsLeft <= 300 ? '#fca5a5' : '#fde68a';
+      } else {
+        el.textContent = `⏱ Time ${formatClock(quizElapsedSec)}`;
+        el.style.color = '#a7f3d0';
+      }
+    }
+
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+    async function submitQuiz() {
+      stopTimer();
+      quiz.submitted = true;
+      document.getElementById('submitBtn').classList.add('hidden');
+
+      let totalUnlocked = 0, correct = 0, wrong = 0, skipped = 0;
+      const attemptedIds = [];
+      const secStats = {};
+
+      quiz.questions.forEach(q => {
+        if (q.locked) return;
+        const sec = q.section || q.subject || 'General';
+        if (!secStats[sec]) secStats[sec] = { total: 0, attempted: 0, correct: 0, wrong: 0, skipped: 0 };
+
+        totalUnlocked++;
+        secStats[sec].total++;
+        attemptedIds.push(q.id);
+
+        const ans = quiz.answers[q.id];
+        if (!ans) { skipped++; secStats[sec].skipped++; }
+        else {
+          secStats[sec].attempted++;
+          if (ans === q.answer) { correct++; secStats[sec].correct++; }
+          else { wrong++; secStats[sec].wrong++; }
+        }
+      });
+
+      const attempted = correct + wrong;
+      const score = Number((correct * quiz.posMark - wrong * quiz.negMark).toFixed(2));
+      const accuracy = attempted > 0 ? Number(((correct * 100) / attempted).toFixed(1)) : 0;
+      const timeTakenText = formatHumanTime(quizElapsedSec);
+      const avgSecPerQ = attempted > 0 ? Math.round(quizElapsedSec / attempted) : 0;
+
+      setText('resTotal', totalUnlocked);
+      setText('resCorrect', correct);
+      setText('resWrong', wrong);
+      setText('resSkipped', skipped);
+      setText('resScore', score);
+      setText('resAccuracy', accuracy + '%');
+      setText('resTimeTaken', timeTakenText);
+      setText('resRank', 'Please wait.');
+      document.getElementById('resAccBar').style.width = Math.min(100, accuracy) + '%';
+
+      const perfBadge = document.getElementById('resPerfBadge');
+      perfBadge.textContent = `Accuracy: ${accuracy}% · Avg ${avgSecPerQ}s / Q`;
+      perfBadge.className = 'badge ' + (accuracy >= 75 ? 'badge-premium' : (accuracy >= 50 ? 'badge-free' : 'badge-expired'));
+
+      const breakdownPayload = [];
+      const rowsHtml = Object.keys(secStats).map(s => {
+        const st = secStats[s];
+        const sc = Number((st.correct * quiz.posMark - st.wrong * quiz.negMark).toFixed(2));
+        const secAcc = st.attempted > 0 ? Number(((st.correct * 100) / st.attempted).toFixed(1)) : 0;
+        breakdownPayload.push({ section: s, total: st.total, attempted: st.attempted, correct: st.correct, wrong: st.wrong, accuracy: secAcc, score: sc });
+        return `<tr>
+          <td><strong>${escapeHtml(s)}</strong></td>
+          <td>${st.total}</td><td>${st.attempted}</td>
+          <td style="color:var(--green);font-weight:700;">${st.correct}</td>
+          <td style="color:var(--red);font-weight:700;">${st.wrong}</td>
+          <td>${st.skipped}</td><td><strong>${secAcc}%</strong></td><td><strong>${sc}</strong></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('segmentResultWrap').innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="seg-result-table">
+            <thead><tr><th>Section</th><th>Total</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th><th>Score</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('quizLeaderboardWrap').innerHTML = '<div style="color:var(--muted);font-size:12px;">Please wait.</div>';
+      document.getElementById('resultSummary').classList.remove('hidden');
+      setReviewFilter('ALL');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      try {
+        const resp = await apiCall({
+          action: 'saveAttempt',
+          mobile: session.mobile, password: session.password,
+          testKey: quiz.testKey, subject: quiz.subject, chapter: quiz.chapter,
+          questionIds: attemptedIds, total: totalUnlocked,
+          correct, wrong, skipped, score,
+          accuracy, timeTakenSec: quizElapsedSec, timeTakenText,
+          sectionBreakdown: breakdownPayload
+        });
+
+        if (resp.leaderboard) {
+          const lb = resp.leaderboard;
+          setText('resRank', lb.myRank ? `#${lb.myRank}/${lb.totalParticipants}` : '—');
+          document.getElementById('resPeerSummary').innerHTML =
+            `Percentile: <strong>${lb.myPercentile}%</strong> &nbsp;|&nbsp; Topper Score: <strong>${lb.topScore}</strong> &nbsp;|&nbsp; Class Average: <strong>${lb.avgScore}</strong> &nbsp;|&nbsp; Total Students: <strong>${lb.totalParticipants}</strong>`;
+          renderLeaderboardHtml(document.getElementById('quizLeaderboardWrap'), lb);
+        } else {
+          setText('resRank', '—');
+          document.getElementById('quizLeaderboardWrap').innerHTML =
+            '<div class="alert alert-err">Please redeploy your backend script to view live rankings.</div>';
+        }
+      } catch (e) {
+        setText('resRank', '—');
+        document.getElementById('quizLeaderboardWrap').innerHTML =
+          `<div class="alert alert-err">Leaderboard sync failed: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function showMsg(id, text, isErr) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'alert ' + (isErr ? 'alert-err' : 'alert-ok');
+    }
+
+    function hideMsg(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
