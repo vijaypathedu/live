@@ -43,6 +43,7 @@
       line-height: 1.5;
     }
     .hidden { display: none !important; }
+    .mobile-only { display: none; }
 
     /* =========================================================================
        1. TOP NAVIGATION BAR (DESKTOP & CLEAN MOBILE)
@@ -113,6 +114,7 @@
     .badge-hard { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .badge-exam { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
     .badge-subj { background: #f3f4f6; color: #374151; border: 1px solid var(--border); }
+    .badge-chap { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .badge-type { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
 
     /* =========================================================================
@@ -364,7 +366,6 @@
     }
     .sidebar-backdrop.show { display: block; }
 
-    /* Mobile-only profile card inside Sidebar Drawer */
     .mobile-side-profile {
       display: none; padding: 12px 16px 14px; border-bottom: 1px solid var(--border);
       background: #f9fafb; margin-bottom: 6px;
@@ -393,7 +394,7 @@
     .side-count { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #f3f4f6; color: var(--muted); }
     .side-item.active .side-count { background: rgba(90, 75, 218, 0.15); color: var(--purple); }
 
-    /* Mobile Fixed App-Style Bottom Navigation Bar (Visible only on <=900px) */
+    /* Mobile Fixed App-Style Bottom Navigation Bar */
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
       background: var(--white); border-top: 1px solid var(--border);
@@ -617,6 +618,7 @@
       .brand-circle { width: 32px; height: 32px; font-size: 11px; }
       .topbar-nav { display: none !important; }
       .desktop-only { display: none !important; }
+      .mobile-only { display: inline !important; }
       .menu-toggle { display: inline-flex; }
       .mobile-side-profile { display: block; }
       .mobile-bottom-nav.visible-on-mobile { display: grid; }
@@ -638,7 +640,6 @@
       .page-title { font-size: 18px; }
       .search-box { max-width: 100%; }
 
-      /* Horizontal swipeable pills on mobile */
       .batch-tabs-bar, .notif-pill-bar, .cbt-bar {
         display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
         scrollbar-width: none; border-radius: 12px;
@@ -669,7 +670,6 @@
       .hero-actions-row { flex-direction: column; }
       .btn-hero-primary, .btn-hero-secondary { width: 100%; text-align: center; justify-content: center; }
 
-      /* Prevent iOS Safari zoom when tapping inputs */
       input, select, textarea { font-size: 16px !important; }
       .filter-col select { font-size: 13px !important; }
       .search-box input { font-size: 14px !important; }
@@ -710,7 +710,7 @@
 
     <!-- Guest Right Actions -->
     <div id="guestTopActions" class="topbar-right">
-      <button class="btn-contact-top" onclick="openContactPopup('welcome')">📞 <span class="desktop-only">Contact Us: 7973299791</span><span style="display:inline;" class="mobile-inline-lbl">Contact</span></button>
+      <button class="btn-contact-top" onclick="openContactPopup('welcome')">📞 <span class="desktop-only">Contact Us: 7973299791</span><span class="mobile-only">Contact</span></button>
       <button class="btn-login-top" onclick="openAuthModal('login')">Login</button>
     </div>
 
@@ -737,7 +737,7 @@
       <div>
         <h1>VijayPath Education — Exam Prep &amp; CBT Mock Portal</h1>
         <p>
-          Bilingual (English + ਪੰਜਾਬੀ) Chapter-Wise MCQs, Exam-Wise PYQs, CBT Section-Wise Mock Tests,
+          Bilingual (English + ਪੰਜਾਬੀ) Subject-Wise MCQs, Exam-Wise PYQs, CBT Section-Wise Mock Tests,
           Deep Performance Analysis, Live Leaderboard &amp; Official Recruitment PDFs — all under one roof.
         </p>
         <div class="hero-stats">
@@ -796,7 +796,7 @@
         <span>›</span>
       </button>
       <button class="feature-tile" onclick="openPortalFeature('CHAPTERS')">
-        <div class="feature-tile-left"><div class="feature-icon">📚</div><span>Chapter-Wise</span></div>
+        <div class="feature-tile-left"><div class="feature-icon">📚</div><span>Subject-Wise</span></div>
         <span>›</span>
       </button>
       <button class="feature-tile" onclick="openPortalFeature('EXAMS')">
@@ -956,7 +956,6 @@
        LOGGED-IN STUDENT WORKSPACE
        ========================================================================= -->
   <div id="portalShell" class="hidden">
-    <!-- Tap-outside backdrop for mobile sidebar -->
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
 
     <div class="app-layout">
@@ -985,7 +984,7 @@
           <span id="cntAllBatches" class="side-count">0</span>
         </button>
         <button id="navChapters" class="side-item active" onclick="switchView('CHAPTERS', 'ALL')">
-          <span>📚 Chapter-Wise</span>
+          <span>📚 Subject-Wise</span>
           <span id="cntChapters" class="side-count">0</span>
         </button>
         <button id="navExams" class="side-item" onclick="switchView('EXAMS', 'ALL')">
@@ -1022,18 +1021,18 @@
           <div id="loggedBatchGrid" class="home-batch-grid"></div>
         </section>
 
-        <!-- DASHBOARD VIEW (CLEAN CHAPTER-WISE / EXAM-WISE PYQs / MOCK TESTS — NO ONGOING BATCHES BOX) -->
+        <!-- DASHBOARD VIEW (SUBJECT-WISE / EXAM-WISE PYQs / MOCK TESTS) -->
         <section id="dashboardSection">
           <div id="dashBanner" class="alert hidden"></div>
 
           <div class="toolbar-row">
             <div>
-              <h1 id="dashHeading" class="page-title">Chapter-Wise Practice</h1>
-              <div id="dashSubheading" class="page-subtitle">Select any chapter below to start practicing MCQs</div>
+              <h1 id="dashHeading" class="page-title">Subject-Wise Practice</h1>
+              <div id="dashSubheading" class="page-subtitle">Select any subject below — chapter tags appear with every question</div>
             </div>
             <div class="search-box">
               <span class="search-icon">🔍</span>
-              <input type="text" id="searchInput" placeholder='Search chapters, exams or mocks...' oninput="renderActiveDashboard()" />
+              <input type="text" id="searchInput" placeholder='Search subjects, chapters, exams or mocks...' oninput="renderActiveDashboard()" />
             </div>
           </div>
 
@@ -1097,7 +1096,7 @@
           <div class="toolbar-row">
             <div>
               <h1 class="page-title">🏆 Live Leaderboard &amp; Rankings</h1>
-              <div class="page-subtitle">Compare your score, accuracy &amp; time across Mock Tests and Chapter Tests</div>
+              <div class="page-subtitle">Compare your score, accuracy &amp; time across Mock Tests and Subject Tests</div>
             </div>
             <div style="width:100%;max-width:300px;">
               <select id="lbTestSelect" class="std-input" style="padding:8px 12px;font-size:13px;" onchange="loadStandaloneLeaderboard(this.value)">
@@ -1110,7 +1109,7 @@
           </div>
         </section>
 
-        <!-- CBT QUIZ + DEEP ANALYSIS + INSTANT LEADERBOARD -->
+        <!-- CBT QUIZ + CHAPTER TAGS + DEEP ANALYSIS + INSTANT LEADERBOARD -->
         <section id="quizSection" class="hidden protected-surface" oncontextmenu="return false" oncopy="return false" oncut="return false">
           <div class="quiz-top">
             <div>
@@ -1123,7 +1122,7 @@
             </div>
           </div>
 
-          <!-- CBT Section Tabs (Swipeable on Mobile) -->
+          <!-- CBT Section Tabs (or Chapter Filter Tabs for Subject-Wise Tests) -->
           <div id="segmentBar" class="cbt-bar hidden no-print"></div>
 
           <!-- Deep Analysis + Live Leaderboard -->
@@ -1163,7 +1162,8 @@
               <div class="q-header">
                 <div class="q-badges">
                   <span id="qCounter" style="font-weight:800;font-size:14px;">Q1</span>
-                  <span id="qSubjBadge" class="badge badge-subj">Section</span>
+                  <span id="qSubjBadge" class="badge badge-subj">Subject</span>
+                  <span id="qChapterBadge" class="badge badge-chap hidden">📖 Chapter</span>
                   <span id="qTypeBadge" class="badge badge-type hidden">PYQ</span>
                   <span id="qDiffBadge" class="badge badge-moderate">Moderate</span>
                   <span id="qExamBadgesWrap" style="display:inline-flex;gap:5px;flex-wrap:wrap;"></span>
@@ -1198,13 +1198,13 @@
       </main>
     </div>
 
-    <!-- APP-STYLE MOBILE BOTTOM NAVIGATION BAR (SHOWN ON PHONES WHEN NOT IN QUIZ) -->
+    <!-- APP-STYLE MOBILE BOTTOM NAVIGATION BAR -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav visible-on-mobile no-print">
       <button id="mNavBatches" class="m-nav-btn" onclick="switchView('BATCHES', 'ALL')">
         <span class="m-ico">🎓</span><span class="m-lbl">Batches</span>
       </button>
       <button id="mNavChapters" class="m-nav-btn active" onclick="switchView('CHAPTERS', 'ALL')">
-        <span class="m-ico">📚</span><span class="m-lbl">Chapters</span>
+        <span class="m-ico">📚</span><span class="m-lbl">Subjects</span>
       </button>
       <button id="mNavMocks" class="m-nav-btn" onclick="switchView('MOCKS', 'ALL')">
         <span class="m-ico">⏱️</span><span class="m-lbl">Mocks</span>
@@ -1242,7 +1242,7 @@
     let activeHomeBatchTab = 'ALL';
     let activeHomeNotifCat = 'ALL';
     let activeNotifCategory = 'ALL';
-    let activeView = 'CHAPTERS';
+    let activeView = 'CHAPTERS'; // 'BATCHES' | 'CHAPTERS' (Subject-Wise) | 'EXAMS' | 'MOCKS' | 'LEADERBOARD' | 'NOTIFICATIONS'
     let activeSubject = 'ALL';
     let quizReviewFilter = 'ALL';
     let timerInterval = null;
@@ -1253,7 +1253,7 @@
     let resizeDebounce = null;
 
     let quiz = {
-      testKey: '', subject: '', chapter: '', mode: 'PRACTICE',
+      testKey: '', subject: '', chapter: '', mode: 'PRACTICE', groupBy: 'SECTION',
       posMark: 1, negMark: 0.25, questions: [], segments: [],
       activeSegment: 'ALL', filteredIndices: [], posInSegment: 0,
       answers: {}, submitted: false, totalDurationSec: 0, secondsLeft: 0
@@ -1273,10 +1273,6 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Hide duplicate mobile-only label on desktop
-      if (window.innerWidth > 900) {
-        document.querySelectorAll('.mobile-inline-lbl').forEach(el => el.style.display = 'none');
-      }
       applyBrandImages();
       prefillSavedCredentials();
       syncLangButtons();
@@ -1411,7 +1407,7 @@
     function closeContactPopup() { document.getElementById('contactModalBackdrop').classList.add('hidden'); }
 
     // =========================================================================
-    // 3. PUBLIC HOME WINDOW & ALL BATCHES (ONLY MAIN PAGE + ALL BATCHES TAB)
+    // 3. PUBLIC HOME WINDOW & ALL BATCHES (MAIN PAGE + ALL BATCHES TAB ONLY)
     // =========================================================================
     async function loadPublicHome() {
       try {
@@ -1511,7 +1507,7 @@
               </div>
               <div class="home-batch-name">${escapeHtml(b.name)}</div>
             </div>
-            <div class="home-batch-body">${escapeHtml(b.description || 'Chapter-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
+            <div class="home-batch-body">${escapeHtml(b.description || 'Subject-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
           </div>
           <div class="home-batch-foot">
             <span style="font-size:11px;font-weight:700;color:var(--green);">Bilingual (EN + ਪੰਜਾਬੀ)</span>
@@ -1529,7 +1525,6 @@
       });
     }
 
-    // Renders ALL Active Batches ONLY inside the "All Batches" Sidebar/Bottom Tab
     function renderLoggedInBatches() {
       const batches = publicHomeData.batches || [];
       setText('cntAllBatches', batches.length);
@@ -1558,7 +1553,7 @@
               </div>
               <div class="home-batch-name">${escapeHtml(b.name)}</div>
             </div>
-            <div class="home-batch-body">${escapeHtml(b.description || 'Chapter-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
+            <div class="home-batch-body">${escapeHtml(b.description || 'Subject-Wise Practice, Exam PYQs & CBT Mock Tests')}</div>
           </div>
           <div class="home-batch-foot">
             <span style="font-size:11px;font-weight:700;color:${hasAccess ? 'var(--green)' : 'var(--amber)'};">
@@ -1904,7 +1899,7 @@
     }
 
     // =========================================================================
-    // 5. CATALOG, SIDEBAR, DASHBOARD & LEADERBOARD
+    // 5. CATALOG, SIDEBAR, SUBJECT-WISE CARDS, EXAMS, MOCKS & LEADERBOARD
     // =========================================================================
     async function loadCatalog() {
       const grid = document.getElementById('cardsGrid');
@@ -1949,19 +1944,22 @@
       const wrap = document.getElementById('sidebarSubjects');
       wrap.innerHTML = '';
 
-      let totalChapters = 0;
       subjNames.forEach(name => {
-        const chCount = Object.keys(catalog.subjects[name] || {}).length;
-        totalChapters += chCount;
+        const chaptersObj = catalog.subjects[name] || {};
+        let totalQs = 0;
+        Object.keys(chaptersObj).forEach(ch => {
+          totalQs += (chaptersObj[ch].items || []).length;
+        });
+
         const btn = document.createElement('button');
         btn.className = 'side-item' + (activeView === 'CHAPTERS' && activeSubject === name ? ' active' : '');
-        btn.innerHTML = `<span>📘 ${escapeHtml(name)}</span><span class="side-count">${chCount}</span>`;
+        btn.innerHTML = `<span>📘 ${escapeHtml(name)}</span><span class="side-count">${totalQs}</span>`;
         btn.onclick = () => switchView('CHAPTERS', name);
         wrap.appendChild(btn);
       });
 
       setText('cntAllBatches', (publicHomeData.batches || []).length);
-      setText('cntChapters', totalChapters);
+      setText('cntChapters', subjNames.length);
       setText('cntExams', Object.keys(catalog.examsCatalog || {}).length);
       setText('cntMocks', (catalog.mocks || []).length);
       setText('cntNotifs', (catalog.notifications || publicHomeData.notifications || []).length);
@@ -1973,7 +1971,6 @@
       document.getElementById('navLeaderboard').classList.toggle('active', activeView === 'LEADERBOARD');
       document.getElementById('navNotifications').classList.toggle('active', activeView === 'NOTIFICATIONS');
 
-      // Sync Mobile Bottom Navigation Bar active state
       const mMap = {
         mNavBatches: activeView === 'BATCHES',
         mNavChapters: activeView === 'CHAPTERS' || activeView === 'EXAMS',
@@ -2050,92 +2047,125 @@
       document.getElementById('colQuizMode').classList.toggle('hidden', activeView === 'MOCKS');
       document.getElementById('filtersStrip').classList.toggle('hidden', activeView === 'MOCKS' && !hasMultiBatch);
 
-      if (activeView === 'CHAPTERS') renderChapterCards();
+      if (activeView === 'CHAPTERS') renderSubjectCards();
       else if (activeView === 'EXAMS') renderExamCards();
       else if (activeView === 'MOCKS') renderMockCards();
     }
 
-    function renderChapterCards() {
+    // SUBJECT-WISE CARDS (1 clean card per Subject — chapter tags show with every question inside)
+    function renderSubjectCards() {
       const batchFilter = document.getElementById('filterBatch').value;
       const typeFilter = document.getElementById('filterType').value;
       const diffFilter = document.getElementById('filterDifficulty').value;
       const examFilter = document.getElementById('filterExam').value;
       const searchQ = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
-      setText('dashHeading', activeSubject === 'ALL' ? 'Chapter-Wise Practice' : activeSubject);
-      setText('dashSubheading', 'Select any topic below to practice Bilingual MCQs');
+      setText('dashHeading', activeSubject === 'ALL' ? 'Subject-Wise Practice' : activeSubject);
+      setText('dashSubheading', 'Select any subject below — chapter tags appear with every question');
 
-      const subjectsToShow = activeSubject === 'ALL' ? Object.keys(catalog.subjects || {}).sort() : [activeSubject];
+      const subjectsToShow = activeSubject === 'ALL'
+        ? Object.keys(catalog.subjects || {}).sort()
+        : [activeSubject];
+
       const grid = document.getElementById('cardsGrid');
       grid.innerHTML = '';
       let idx = 0;
 
       subjectsToShow.forEach(subjName => {
         const chaptersObj = catalog.subjects[subjName] || {};
+        const subjMatchesSearch = !searchQ || subjName.toLowerCase().includes(searchQ);
+
+        const allFilteredItems = [];
+        const matchedChapters = [];
+
         Object.keys(chaptersObj).sort().forEach(chName => {
-          if (searchQ && !chName.toLowerCase().includes(searchQ) && !subjName.toLowerCase().includes(searchQ)) return;
+          const chMatchesSearch = subjMatchesSearch || chName.toLowerCase().includes(searchQ);
+          if (!chMatchesSearch) return;
+
           const ch = chaptersObj[chName];
-          const filtered = ch.items.filter(item =>
+          const filtered = (ch.items || []).filter(item =>
             matchesBatchFilter(item.batches, batchFilter) &&
             matchesTypeFilter(item.qType, typeFilter) &&
             (diffFilter === 'ALL' || item.difficulty === diffFilter) &&
             (examFilter === 'ALL' || (item.exams || []).includes(examFilter))
           );
-          if (!filtered.length) return;
 
-          const unlockedCnt = filtered.filter(x => !x.locked).length;
-          const lockedCnt = filtered.filter(x => x.locked).length;
-          const isFullyLocked = (unlockedCnt === 0 && lockedCnt > 0);
-          const ids = filtered.map(x => x.id);
-
-          const card = document.createElement('div');
-          card.className = 'study-card';
-          card.innerHTML = `
-            <div>
-              <div class="card-banner banner-${idx++ % 4}">
-                <div class="banner-top">
-                  <span class="banner-pill">${escapeHtml(subjName)}</span>
-                  <span class="badge ${lockedCnt > 0 ? 'badge-free' : 'badge-premium'}">${isFullyLocked ? '🔒 Locked' : (lockedCnt > 0 ? '🔒 Partial Lock' : '✓ Open')}</span>
-                </div>
-                <div class="banner-title">${escapeHtml(chName)}</div>
-              </div>
-              <div class="card-body">
-                <div class="card-meta-top">
-                  <span class="card-category">${escapeHtml(subjName)}</span>
-                  <span class="card-mode-pill">EN | ਪੰਜਾਬੀ</span>
-                </div>
-                <div class="card-stats">
-                  <div>📝 Total Questions: <strong>${filtered.length}</strong></div>
-                  <div>✅ Unlocked: <strong>${unlockedCnt}</strong> ${lockedCnt > 0 ? `&nbsp;|&nbsp; 🔒 Locked: <strong>${lockedCnt}</strong>` : ''}</div>
-                </div>
-              </div>
-            </div>
-            <div class="card-footer">
-              <div class="access-info">
-                <span class="access-main">${lockedCnt === 0 ? 'Free' : (unlockedCnt > 0 ? unlockedCnt + ' Free' : 'Locked')}</span>
-                <span class="access-sub ${lockedCnt > 0 ? 'warn' : ''}">${lockedCnt === 0 ? 'All MCQs Unlocked' : '🔒 ' + lockedCnt + ' Premium Locked'}</span>
-              </div>
-              <div class="card-cta-wrap">
-                <button class="btn-card ${isFullyLocked ? 'btn-card-amber' : ''}">${isFullyLocked ? '🔒 Unlock Now' : 'Start Practice'}</button>
-                <button class="btn-card-arrow">›</button>
-              </div>
-            </div>
-          `;
-          const openFn = () => {
-            if (isFullyLocked) { openPurchaseModal(`${subjName} — ${chName}`); return; }
-            launchQuiz({
-              subject: subjName, chapter: chName, ids: ids,
-              mode: document.getElementById('quizMode').value,
-              posMark: 1, negMark: 0.25, durationMins: 0, mockId: ''
-            });
-          };
-          card.querySelector('.btn-card').onclick = openFn;
-          card.querySelector('.btn-card-arrow').onclick = openFn;
-          grid.appendChild(card);
+          if (filtered.length > 0) {
+            matchedChapters.push({ name: chName, count: filtered.length });
+            filtered.forEach(it => allFilteredItems.push(it));
+          }
         });
+
+        if (!allFilteredItems.length) return;
+
+        const unlockedCnt = allFilteredItems.filter(x => !x.locked).length;
+        const lockedCnt = allFilteredItems.filter(x => x.locked).length;
+        const isFullyLocked = (unlockedCnt === 0 && lockedCnt > 0);
+        const ids = allFilteredItems.map(x => x.id);
+
+        const previewChips = matchedChapters.slice(0, 3)
+          .map(c => `<span class="seg-chip">${escapeHtml(c.name)} (${c.count})</span>`)
+          .join('');
+        const extraChip = matchedChapters.length > 3
+          ? `<span class="seg-chip" style="background:var(--purple-soft);color:var(--purple);">+${matchedChapters.length - 3} more chapters</span>`
+          : '';
+
+        const card = document.createElement('div');
+        card.className = 'study-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-banner banner-${idx++ % 4}">
+              <div class="banner-top">
+                <span class="banner-pill">SUBJECT BANK</span>
+                <span class="badge ${lockedCnt > 0 ? 'badge-free' : 'badge-premium'}">
+                  ${isFullyLocked ? '🔒 Locked' : (lockedCnt > 0 ? '🔒 Partial Lock' : '✓ Open')}
+                </span>
+              </div>
+              <div class="banner-title">${escapeHtml(subjName)}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta-top">
+                <span class="card-category">📚 ${matchedChapters.length} ${matchedChapters.length === 1 ? 'Chapter' : 'Chapters'}</span>
+                <span class="card-mode-pill">EN | ਪੰਜਾਬੀ</span>
+              </div>
+              <div class="card-stats">
+                <div>📝 Total Questions: <strong>${allFilteredItems.length}</strong></div>
+                <div>✅ Unlocked: <strong>${unlockedCnt}</strong> ${lockedCnt > 0 ? `&nbsp;|&nbsp; 🔒 Locked: <strong>${lockedCnt}</strong>` : ''}</div>
+              </div>
+              <div class="seg-chips">${previewChips}${extraChip}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="access-info">
+              <span class="access-main">${lockedCnt === 0 ? 'Free' : (unlockedCnt > 0 ? unlockedCnt + ' Free' : 'Locked')}</span>
+              <span class="access-sub ${lockedCnt > 0 ? 'warn' : ''}">${lockedCnt === 0 ? 'All MCQs Unlocked' : '🔒 ' + lockedCnt + ' Premium Locked'}</span>
+            </div>
+            <div class="card-cta-wrap">
+              <button class="btn-card ${isFullyLocked ? 'btn-card-amber' : ''}">${isFullyLocked ? '🔒 Unlock Now' : 'Start Practice'}</button>
+              <button class="btn-card-arrow">›</button>
+            </div>
+          </div>
+        `;
+        const openFn = () => {
+          if (isFullyLocked) { openPurchaseModal(subjName); return; }
+          launchQuiz({
+            subject: subjName,
+            chapter: 'All Chapters',
+            ids: ids,
+            mode: document.getElementById('quizMode').value,
+            posMark: 1,
+            negMark: 0.25,
+            durationMins: 0,
+            mockId: '',
+            groupBy: 'CHAPTER'
+          });
+        };
+        card.querySelector('.btn-card').onclick = openFn;
+        card.querySelector('.btn-card-arrow').onclick = openFn;
+        grid.appendChild(card);
       });
 
-      if (!grid.children.length) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No chapters published for your batch yet.</div>';
+      if (!grid.children.length) grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No subjects published for your batch yet.</div>';
     }
 
     function renderExamCards() {
@@ -2200,7 +2230,7 @@
           launchQuiz({
             subject: 'Exam PYQ', chapter: exName, ids: ids,
             mode: document.getElementById('quizMode').value,
-            posMark: 1, negMark: 0.25, durationMins: 0, mockId: ''
+            posMark: 1, negMark: 0.25, durationMins: 0, mockId: '', groupBy: 'SECTION'
           });
         };
         card.querySelector('.btn-card').onclick = openFn;
@@ -2262,7 +2292,7 @@
           if (isFullyLocked) { openPurchaseModal(`${mk.examName} — ${mk.mockName}`); return; }
           launchQuiz({
             subject: mk.examName, chapter: mk.mockName, ids: mk.ids, mode: 'EXAM',
-            posMark: mk.posMark, negMark: mk.negMark, durationMins: mk.durationMins, mockId: mk.mockId
+            posMark: mk.posMark, negMark: mk.negMark, durationMins: mk.durationMins, mockId: mk.mockId, groupBy: 'SECTION'
           });
         };
         card.querySelector('.btn-card').onclick = openFn;
@@ -2283,7 +2313,7 @@
         const tests = data.tests || [];
         if (!tests.length) {
           sel.innerHTML = '<option value="">No attempts recorded yet</option>';
-          box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Submit any Mock Test or Chapter Test to appear on the Leaderboard.</div>';
+          box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Submit any Mock Test or Subject Test to appear on the Leaderboard.</div>';
           return;
         }
         sel.innerHTML = '';
@@ -2351,8 +2381,13 @@
     }
 
     // =========================================================================
-    // 6. CBT QUIZ ENGINE + BILINGUAL ANTI-COPY CANVAS + DEEP ANALYSIS
+    // 6. CBT QUIZ ENGINE + CHAPTER TAGS + BILINGUAL ANTI-COPY CANVAS
     // =========================================================================
+    function getQuestionGroupKey(q) {
+      if (quiz.groupBy === 'CHAPTER') return q.chapter || 'General';
+      return q.section || q.subject || 'General';
+    }
+
     function setLanguageView(mode) {
       langView = mode;
       syncLangButtons();
@@ -2468,31 +2503,35 @@
           return;
         }
 
-        const sectionList = [];
+        const groupBy = cfg.groupBy || 'SECTION';
+        const tabList = [];
         data.questions.forEach(q => {
-          const sec = q.section || q.subject || 'General';
-          if (!sectionList.includes(sec)) sectionList.push(sec);
+          const key = (groupBy === 'CHAPTER') ? (q.chapter || 'General') : (q.section || q.subject || 'General');
+          if (!tabList.includes(key)) tabList.push(key);
         });
 
         const testKey = cfg.mockId
           ? `MOCK::${cfg.mockId}::${cfg.chapter}`
-          : (cfg.subject === 'Exam PYQ' ? `EXAM::${cfg.chapter}` : `CHAPTER::${cfg.subject}::${cfg.chapter}`);
+          : (cfg.subject === 'Exam PYQ'
+              ? `EXAM::${cfg.chapter}`
+              : (groupBy === 'CHAPTER' ? `SUBJECT::${cfg.subject}` : `CHAPTER::${cfg.subject}::${cfg.chapter}`));
 
         quizReviewFilter = 'ALL';
         quizElapsedSec = 0;
 
         quiz = {
           testKey, subject: cfg.subject, chapter: cfg.chapter, mode: cfg.mode,
+          groupBy: groupBy,
           posMark: cfg.posMark || 1, negMark: cfg.negMark || 0.25,
           questions: data.questions,
-          segments: sectionList.length > 1 ? ['ALL', ...sectionList] : [sectionList[0]],
-          activeSegment: sectionList[0],
+          segments: tabList.length > 1 ? ['ALL', ...tabList] : [tabList[0]],
+          activeSegment: (groupBy === 'CHAPTER' && tabList.length > 1) ? 'ALL' : tabList[0],
           filteredIndices: [], posInSegment: 0, answers: {}, submitted: false,
           totalDurationSec: (cfg.durationMins || 0) * 60,
           secondsLeft: (cfg.durationMins || 0) * 60
         };
 
-        setText('quizTitle', `${cfg.subject} — ${cfg.chapter}`);
+        setText('quizTitle', groupBy === 'CHAPTER' ? cfg.subject : `${cfg.subject} — ${cfg.chapter}`);
         setText('quizSubTitle', cfg.mode === 'PRACTICE' ? 'Practice Mode (Instant feedback)' : `CBT Test Mode (+${quiz.posMark} Correct, -${quiz.negMark} Wrong)`);
         setText('lblPos', `Correct (+${quiz.posMark})`);
         setText('lblNeg', `Wrong (-${quiz.negMark})`);
@@ -2519,8 +2558,8 @@
       quiz.activeSegment = segName;
       quiz.filteredIndices = [];
       quiz.questions.forEach((q, i) => {
-        const sec = q.section || q.subject || 'General';
-        if (segName !== 'ALL' && sec !== segName) return;
+        const key = getQuestionGroupKey(q);
+        if (segName !== 'ALL' && key !== segName) return;
         if (quiz.submitted && quizReviewFilter !== 'ALL' && !q.locked) {
           const ans = quiz.answers[q.id];
           if (quizReviewFilter === 'CORRECT' && ans !== q.answer) return;
@@ -2551,12 +2590,13 @@
       quiz.segments.forEach(seg => {
         let total = 0, answered = 0;
         quiz.questions.forEach(q => {
-          const sec = q.section || q.subject || 'General';
-          if (seg === 'ALL' || sec === seg) { total++; if (quiz.answers[q.id]) answered++; }
+          const key = getQuestionGroupKey(q);
+          if (seg === 'ALL' || key === seg) { total++; if (quiz.answers[q.id]) answered++; }
         });
+        const allLabel = quiz.groupBy === 'CHAPTER' ? 'All Chapters' : 'All Sections';
         const btn = document.createElement('button');
         btn.className = 'cbt-tab' + (quiz.activeSegment === seg ? ' active' : '');
-        btn.innerHTML = `<span>${escapeHtml(seg === 'ALL' ? 'All Sections' : seg)}</span><span class="cbt-pill">${answered}/${total} Attempted</span>`;
+        btn.innerHTML = `<span>${escapeHtml(seg === 'ALL' ? allLabel : seg)}</span><span class="cbt-pill">${answered}/${total} Attempted</span>`;
         btn.onclick = () => setActiveSegment(seg);
         bar.appendChild(btn);
       });
@@ -2568,7 +2608,7 @@
         setText('qCounter', '0 / 0');
         document.getElementById('prevBtn').disabled = true;
         document.getElementById('nextBtn').disabled = true;
-        area.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No questions match this filter in the selected section.</div>';
+        area.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No questions match this filter.</div>';
         renderPalette();
         return;
       }
@@ -2582,6 +2622,17 @@
 
       const sec = q.section || q.subject || 'General';
       setText('qSubjBadge', (q.section && q.subject && q.section !== q.subject) ? `${sec} · ${q.subject}` : sec);
+
+      // Display Chapter Tag alongside every question
+      const chapBadge = document.getElementById('qChapterBadge');
+      if (chapBadge) {
+        if (q.chapter && q.chapter !== 'Untagged') {
+          chapBadge.textContent = `📖 ${q.chapter}`;
+          chapBadge.classList.remove('hidden');
+        } else {
+          chapBadge.classList.add('hidden');
+        }
+      }
 
       const typeBadge = document.getElementById('qTypeBadge');
       if (q.qType) { typeBadge.textContent = q.qType; typeBadge.classList.remove('hidden'); }
@@ -2817,23 +2868,23 @@
 
       let totalUnlocked = 0, correct = 0, wrong = 0, skipped = 0;
       const attemptedIds = [];
-      const secStats = {};
+      const grpStats = {};
 
       quiz.questions.forEach(q => {
         if (q.locked) return;
-        const sec = q.section || q.subject || 'General';
-        if (!secStats[sec]) secStats[sec] = { total: 0, attempted: 0, correct: 0, wrong: 0, skipped: 0 };
+        const grp = getQuestionGroupKey(q);
+        if (!grpStats[grp]) grpStats[grp] = { total: 0, attempted: 0, correct: 0, wrong: 0, skipped: 0 };
 
         totalUnlocked++;
-        secStats[sec].total++;
+        grpStats[grp].total++;
         attemptedIds.push(q.id);
 
         const ans = quiz.answers[q.id];
-        if (!ans) { skipped++; secStats[sec].skipped++; }
+        if (!ans) { skipped++; grpStats[grp].skipped++; }
         else {
-          secStats[sec].attempted++;
-          if (ans === q.answer) { correct++; secStats[sec].correct++; }
-          else { wrong++; secStats[sec].wrong++; }
+          grpStats[grp].attempted++;
+          if (ans === q.answer) { correct++; grpStats[grp].correct++; }
+          else { wrong++; grpStats[grp].wrong++; }
         }
       });
 
@@ -2857,12 +2908,13 @@
       perfBadge.textContent = `Accuracy: ${accuracy}% · Avg ${avgSecPerQ}s / Q`;
       perfBadge.className = 'badge ' + (accuracy >= 75 ? 'badge-premium' : (accuracy >= 50 ? 'badge-free' : 'badge-expired'));
 
+      const grpColTitle = quiz.groupBy === 'CHAPTER' ? 'Chapter' : 'Section';
       const breakdownPayload = [];
-      const rowsHtml = Object.keys(secStats).map(s => {
-        const st = secStats[s];
+      const rowsHtml = Object.keys(grpStats).map(s => {
+        const st = grpStats[s];
         const sc = Number((st.correct * quiz.posMark - st.wrong * quiz.negMark).toFixed(2));
         const secAcc = st.attempted > 0 ? Number(((st.correct * 100) / st.attempted).toFixed(1)) : 0;
-        breakdownPayload.push({ section: s, total: st.total, attempted: st.attempted, correct: st.correct, wrong: st.wrong, accuracy: secAcc, score: sc });
+        breakdownPayload.push({ group: s, total: st.total, attempted: st.attempted, correct: st.correct, wrong: st.wrong, accuracy: secAcc, score: sc });
         return `<tr>
           <td><strong>${escapeHtml(s)}</strong></td>
           <td>${st.total}</td><td>${st.attempted}</td>
@@ -2875,7 +2927,7 @@
       document.getElementById('segmentResultWrap').innerHTML = `
         <div style="overflow-x:auto;">
           <table class="seg-result-table">
-            <thead><tr><th>Section</th><th>Total</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th><th>Score</th></tr></thead>
+            <thead><tr><th>${grpColTitle}</th><th>Total</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th><th>Score</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
