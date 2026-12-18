@@ -2982,6 +2982,74 @@
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+  // =========================================================================
+    // FIX: ਕਾਲੇ CBT ਬਾਰ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸਿਰਫ਼ SECTIONS ਦਿਖਣਗੇ (ਟੋਪਿਕਾਂ ਦੀ ਲਿਸਟ ਨਹੀਂ)
+    // =========================================================================
+    async function launchQuiz(cfg) {
+      hideMsg('dashBanner');
+      try {
+        const data = await apiCall({
+          action: 'getQuestionsByIds',
+          mobile: session.mobile, password: session.password,
+          ids: cfg.ids, mockId: cfg.mockId || ''
+        });
+        if (!data.questions || !data.questions.length) {
+          showMsg('dashBanner', 'No questions found for this test.', true);
+          return;
+        }
+
+        const isSubjectTest = (cfg.chapter === 'All Chapters');
+        const sectionList = [];
+        data.questions.forEach(q => {
+          const sec = q.section || q.subject || 'General';
+          if (!sectionList.includes(sec)) sectionList.push(sec);
+        });
+
+        const testKey = cfg.mockId
+          ? `MOCK::${cfg.mockId}::${cfg.chapter}`
+          : (cfg.subject === 'Exam PYQ'
+              ? `EXAM::${cfg.chapter}`
+              : (isSubjectTest ? `SUBJECT::${cfg.subject}` : `CHAPTER::${cfg.subject}::${cfg.chapter}`));
+
+        quizReviewFilter = 'ALL';
+        quizElapsedSec = 0;
+
+        quiz = {
+          testKey, subject: cfg.subject, chapter: cfg.chapter, mode: cfg.mode,
+          groupBy: 'SECTION',
+          posMark: cfg.posMark || 1, negMark: cfg.negMark || 0.25,
+          questions: data.questions,
+          segments: sectionList.length > 1 ? ['ALL', ...sectionList] : [sectionList[0]],
+          activeSegment: sectionList[0],
+          filteredIndices: [], posInSegment: 0, answers: {}, submitted: false,
+          totalDurationSec: (cfg.durationMins || 0) * 60,
+          secondsLeft: (cfg.durationMins || 0) * 60
+        };
+
+        setText('quizTitle', isSubjectTest ? cfg.subject : `${cfg.subject} — ${cfg.chapter}`);
+        setText('quizSubTitle', cfg.mode === 'PRACTICE'
+          ? 'Practice Mode (Instant feedback)'
+          : `CBT Test Mode (+${quiz.posMark} Correct, -${quiz.negMark} Wrong)`);
+        setText('lblPos', `Correct (+${quiz.posMark})`);
+        setText('lblNeg', `Wrong (-${quiz.negMark})`);
+        document.getElementById('resultSummary').classList.add('hidden');
+        document.getElementById('submitBtn').classList.remove('hidden');
+
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('loggedBatchesSection').classList.add('hidden');
+        document.getElementById('notificationsSection').classList.add('hidden');
+        document.getElementById('leaderboardSection').classList.add('hidden');
+        document.getElementById('mobileBottomNav').classList.remove('visible-on-mobile');
+        document.getElementById('quizSection').classList.remove('hidden');
+
+        syncLangButtons();
+        setActiveSegment(quiz.activeSegment);
+        startTimerIfNeeded();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showMsg('dashBanner', err.message, true);
+      }
+    }
   </script>
 </body>
 </html>
